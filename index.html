@@ -153,6 +153,74 @@ body::after{width:500px;height:500px;background:radial-gradient(circle,rgba(129,
 .tl-mk.sel .tl-code{box-shadow:0 0 0 1px currentColor,0 0 14px currentColor;}
 .tl-time{font-family:'Roboto Mono',monospace;font-size:0.76rem;font-weight:700;}
 .tl-wd{font-size:0.56rem;color:var(--text-muted);}
+/* 근무 기준표 편집기 */
+[hidden]{display:none !important;}
+.btn.primary{background:var(--accent-blue);color:#0a0f1e;border-color:var(--accent-blue);}
+.btn.primary:hover{background:#90cdf4;}
+.btn.ghost{color:var(--text-secondary);background:rgba(255,255,255,0.04);border-color:var(--input-border);}
+.btn.ghost:hover{color:var(--text-primary);background:rgba(255,255,255,0.09);}
+.ed-state{font-size:0.62rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:9999px;white-space:nowrap;cursor:help;}
+.ed-state.file{background:rgba(100,116,139,0.18);color:var(--text-secondary);}
+.ed-state.local{background:rgba(251,191,36,0.14);color:var(--accent-yellow);border:1px solid rgba(251,191,36,0.3);}
+.ed-overlay{position:fixed;inset:0;z-index:2000;background:rgba(5,10,25,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1.25rem;}
+.ed-modal{width:min(1180px,100%);height:min(92vh,960px);display:flex;flex-direction:column;background:#0f1b33 !important;overflow:hidden;}
+.ed-top{display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;border-bottom:1px solid var(--card-border);}
+.ed-top h3{font-size:0.95rem;white-space:nowrap;}
+.ed-hint{font-size:0.66rem;color:var(--text-muted);flex:1;}
+.ed-x{background:none;border:0;color:var(--text-secondary);font-size:1.1rem;cursor:pointer;}
+.ed-x:hover{color:var(--text-primary);}
+.ed-main{flex:1;display:grid;grid-template-columns:200px 1fr;min-height:0;}
+.ed-side{border-right:1px solid var(--card-border);padding:0.6rem;overflow-y:auto;display:flex;flex-direction:column;gap:0.3rem;}
+.ed-ent{display:flex;align-items:center;gap:0.4rem;text-align:left;font-family:inherit;font-size:0.76rem;font-weight:600;color:var(--text-secondary);background:transparent;border:1px solid transparent;border-left:3px solid var(--c);border-radius:8px;padding:0.5rem 0.6rem;cursor:pointer;white-space:nowrap;}
+.ed-ent:hover{background:rgba(255,255,255,0.05);}
+.ed-ent.on{background:rgba(99,179,237,0.15);border-color:rgba(99,179,237,0.4);border-left-color:var(--c);color:var(--text-primary);}
+.ed-body{overflow-y:auto;padding:1rem 1.25rem;}
+.ed-ehead{display:flex;align-items:baseline;gap:0.5rem;margin-bottom:0.8rem;flex-wrap:wrap;}
+.ed-ehead b{font-size:1rem;}
+.ed-ehead span{font-size:0.7rem;color:var(--text-muted);}
+.ed-row{border:1px solid var(--card-border);border-radius:12px;padding:0.75rem 0.9rem;margin-bottom:0.75rem;background:rgba(255,255,255,0.025);}
+.ed-row.off{opacity:0.6;}
+.ed-rhead{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;}
+.ed-tools{margin-left:auto;display:flex;gap:0.3rem;}
+.ed-tools button{font-size:0.7rem;background:rgba(255,255,255,0.06);border:1px solid var(--input-border);color:var(--text-secondary);border-radius:6px;padding:0.2rem 0.55rem;cursor:pointer;}
+.ed-tools button:hover{color:var(--text-primary);}
+.ed-tools button.danger:hover{color:var(--accent-red);border-color:rgba(248,113,113,0.5);}
+.ed-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0.55rem 0.7rem;}
+.ed-fl{display:flex;flex-direction:column;gap:0.25rem;min-width:0;}
+.ed-fl>span{font-size:0.6rem;font-weight:600;color:var(--text-muted);letter-spacing:0.03em;}
+.ed-fl.s2{grid-column:span 2;}
+.ed-fl.s3{grid-column:span 3;}
+.ed-fl.s6{grid-column:span 6;}
+.ed-in{width:100%;padding:0.42rem 0.6rem;font-family:inherit;font-size:0.78rem;background:var(--input-bg);border:1px solid var(--input-border);border-radius:8px;color:var(--text-primary);outline:none;}
+.ed-in.mono{font-family:'Roboto Mono',monospace;}
+.ed-in:focus{border-color:var(--accent-blue);box-shadow:0 0 0 2px var(--input-focus);}
+select.ed-in{width:auto;font-weight:600;}
+select.ed-in option{background:#1e293b;}
+textarea.ed-in{resize:vertical;line-height:1.5;}
+.ed-chks{display:flex;flex-wrap:wrap;gap:0.3rem;}
+.ed-chk{display:inline-flex;align-items:center;gap:0.25rem;font-size:0.7rem;color:var(--text-secondary);background:rgba(255,255,255,0.04);border:1px solid var(--input-border);border-radius:6px;padding:0.25rem 0.45rem;cursor:pointer;user-select:none;}
+.ed-chk:has(input:checked){background:rgba(99,179,237,0.18);border-color:rgba(99,179,237,0.45);color:var(--text-primary);}
+.ed-chk input{accent-color:var(--accent-blue);margin:0;}
+.ed-rks{grid-column:span 6;display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center;font-size:0.62rem;color:var(--text-muted);}
+.ed-rk{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.66rem;color:var(--text-secondary);background:rgba(255,255,255,0.05);border:1px solid var(--input-border);border-radius:6px;padding:0.15rem 0.2rem 0.15rem 0.5rem;}
+.ed-rk button{background:none;border:0;color:var(--text-muted);cursor:pointer;font-size:0.85rem;line-height:1;}
+.ed-rk button:hover{color:var(--accent-red);}
+.ed-add{width:100%;font-family:inherit;font-size:0.78rem;font-weight:600;color:var(--accent-blue);background:transparent;border:1.5px dashed rgba(99,179,237,0.4);border-radius:12px;padding:0.65rem;cursor:pointer;}
+.ed-add:hover{background:rgba(99,179,237,0.08);}
+.ed-help{font-size:0.64rem;color:var(--text-muted);line-height:1.7;margin-top:0.9rem;}
+.ed-err{margin:0.6rem 1.25rem 0;padding:0.6rem 0.8rem;border-radius:8px;background:rgba(248,113,113,0.12);border:1px solid rgba(248,113,113,0.4);color:#fecaca;font-size:0.7rem;line-height:1.6;max-height:130px;overflow-y:auto;}
+.ed-err.ok{background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.4);color:#a7f3d0;}
+.ed-code{margin:0.5rem 1.25rem 0;}
+.ed-code textarea{width:100%;height:140px;font-family:'Roboto Mono',monospace;font-size:0.64rem;background:#0a1222;color:var(--text-primary);border:1px solid var(--input-border);border-radius:8px;padding:0.5rem;}
+.ed-foot{display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;padding:0.9rem 1.25rem;border-top:1px solid var(--card-border);}
+.ed-sp{flex:1;}
+@media (max-width:800px){
+  .ed-main{grid-template-columns:1fr;grid-template-rows:auto 1fr;}
+  .ed-side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--card-border);}
+  .ed-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ed-fl.s2,.ed-fl.s3,.ed-fl.s6,.ed-rks{grid-column:span 2;}
+}
+@media print{.ed-overlay,#editBtn,.ed-state{display:none !important;}}
 /* 근무 기준표 */
 .table-card{padding:1.5rem;}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--card-border);border-radius:12px;}
@@ -334,6 +402,8 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
       <div class="section-header">
         <h2 data-i18n="tblTitle"></h2>
         <div class="section-header-line"></div>
+        <span id="edState" class="ed-state file"></span>
+        <button id="editBtn" class="btn"></button>
         <button id="printBtn" class="btn" data-i18n="printBtn"></button>
       </div>
       <div class="print-head" id="printHead"></div>
@@ -342,8 +412,33 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
     </div>
   </div>
 </div>
+<!-- 근무 기준표 편집기 -->
+<div id="edOverlay" class="ed-overlay" hidden>
+  <div class="ed-modal glass-card">
+    <div class="ed-top">
+      <h3 id="edTitle"></h3><span id="edHint" class="ed-hint"></span>
+      <button type="button" class="ed-x" id="edClose" aria-label="Close">✕</button>
+    </div>
+    <div class="ed-main">
+      <div class="ed-side" id="edSide"></div>
+      <div class="ed-body" id="edBody"></div>
+    </div>
+    <div class="ed-err" id="edErr" hidden></div>
+    <div class="ed-code" id="edCodeBox" hidden><textarea id="edCode" readonly></textarea></div>
+    <div class="ed-foot">
+      <button type="button" class="btn ghost" id="edReset"></button>
+      <button type="button" class="btn ghost" id="edExport"></button>
+      <button type="button" class="btn ghost" id="edImport"></button>
+      <input type="file" id="edFile" accept=".json,application/json" hidden>
+      <button type="button" class="btn ghost" id="edHtml"></button>
+      <span class="ed-sp"></span>
+      <button type="button" class="btn ghost" id="edCancel"></button>
+      <button type="button" class="btn primary" id="edSave"></button>
+    </div>
+  </div>
+</div>
 
-<div class="signature">Made by SJ Lee</div>
+<div class="signature">Made by PI Team</div>
 
 <script>
 // ════════════════════════════════════════════════════════════════
@@ -365,7 +460,7 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 const MF = [1,2,3,4,5], MS = [1,2,3,4,5,6], ALL = [0,1,2,3,4,5,6];
 const BWI = ['BT','WT','IM'];
 const PT_OFFICE = { start:'08:00', end:'17:30', days:MF, lunch:[['12:00','13:00']] };
-
+// @@DATA_START — 근무 기준표 편집기 표시 (지우지 마세요)
 const factories = [
   { id:'cshq', name:'CSHQ', loc:'kr', tz:'Asia/Seoul', flag:'🇰🇷', color:'#63b3ed',
     office:{ start:'09:00', end:'18:00', days:MF, lunch:[['12:30','13:30']] },
@@ -430,7 +525,25 @@ const factories = [
     office:{ start:'07:30', end:'15:30', days:MF, lunch:[['11:30','12:00']], remarks:['r_notInTable'] },
     shifts:[] }
 ];
+// @@DATA_END
 factories.forEach(f => { f.office.cat = 'office'; });
+
+// ── 근무 기준표 편집기: 이 브라우저에 저장된 수정값 불러오기 ──
+//   · 파일(GitHub)의 데이터가 바뀌면 예전 수정값은 자동으로 버리고 파일 값을 사용
+const DATA_KEY = 'cswind_data_v1';
+const DEFAULT_FACTORIES = JSON.parse(JSON.stringify(factories));
+const DEFAULT_SIG = (s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); })(JSON.stringify(DEFAULT_FACTORIES));
+let dataSource = 'file';
+try {
+  const saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
+  if (saved && saved.sig === DEFAULT_SIG && Array.isArray(saved.data) && saved.data.every(f => f && f.id && f.office && Array.isArray(f.shifts))) {
+    factories.splice(0, factories.length, ...saved.data);
+    dataSource = 'local';
+  } else if (saved) {
+    localStorage.removeItem(DATA_KEY);
+  }
+} catch (e) {}
+
 // ════════════════════════════════════════════════════════════════
 // Timeline Overview — 각 법인 현지 시각을 한 줄 시간축에 표시
 //   · 위치는 현지 날짜+시각 기준 (예: 미국 수 23:38 은 목 00:00 왼쪽)
@@ -1205,6 +1318,362 @@ function init() {
     setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
   })();
 }
+// ════════════════════════════════════════════════════════════════
+// 근무 기준표 편집기 — 화면에서 직접 수정 → 모든 화면 자동 반영
+// ════════════════════════════════════════════════════════════════
+Object.keys(I18N).forEach(k => { I18N[k]._txt = '{x}'; });   // 직접 입력한 비고: 모든 언어에 그대로 표시
+
+// 요일 표시 개선: 연속이면 "월–금", 띄엄띄엄이면 "월·수·금"
+daysLabel = function (days) {
+  if (days.length >= 7) return t('everyday');
+  const d = [...days].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+  if (d.length === 1) return wdName(d[0]);
+  const k = d.map(x => (x + 6) % 7);
+  const run = k.every((x, i) => i === 0 || x === k[i - 1] + 1);
+  return run && d.length > 2 ? `${wdName(d[0])}–${wdName(d[d.length - 1])}` : d.map(wdName).join('·');
+};
+
+const ED_TXT = {
+  ko:{
+    btn:'✎ 근무 기준표 수정', title:'근무 기준표 수정',
+    hint:'[저장 및 적용]을 누르면 시간 변환 · Timeline · Shift Overview · 근무 기준표 · PDF에 바로 반영됩니다.',
+    start:'시작', end:'종료', ext:'MH 미산정 구간 (선택)', crew:'조 이름', groups:'조 개수', pw:'주당 근무일 (교대 순환)',
+    days:'운영 요일', procs:'공정 · 옵션', prevDay:'전날 근무 (00시 시작)',
+    note:'비고 (직접 입력 — 모든 언어에 그대로 표시)', notePh:'예: 12월부터 야간조는 BT만 운영', rks:'기존 비고:',
+    up:'위로', down:'아래로', del:'삭제', add:'+ 근무(교대) 추가', delAsk:'이 근무를 삭제할까요?',
+    same:'시작과 종료 시각이 같습니다', noDays:'운영 요일을 하나 이상 선택하세요', outside:'— 근무시간 밖에 있습니다',
+    reset:'↺ 파일 기본값', resetAsk:'GitHub에 올라가 있는 파일 기본값으로 되돌릴까요? ([저장 및 적용]을 눌러야 반영됩니다)',
+    resetDone:'파일 기본값을 불러왔습니다. [저장 및 적용]을 눌러야 반영됩니다.',
+    export:'JSON 내보내기', import:'JSON 가져오기', html:'⬇ GitHub용 index.html', cancel:'취소', save:'저장 및 적용',
+    discard:'저장하지 않은 변경사항이 있습니다. 닫을까요?', errHead:'아래 항목을 확인해 주세요.',
+    badFile:'올바른 근무 데이터(JSON) 파일이 아닙니다.', imported:'JSON을 불러왔습니다. [저장 및 적용]을 눌러야 반영됩니다.',
+    fetchFail:'PC에 저장된 파일로 열면 index.html을 자동으로 만들 수 없습니다. 아래 코드(클립보드에 복사됨)를 index.html의 DATA_START 표시와 DATA_END 표시 사이에 붙여 넣으세요. 이 브라우저에는 이미 저장·적용되었습니다.',
+    noMarker:'파일에 DATA_START / DATA_END 표시가 없습니다. 아래 코드를 기존 const factories = [ … ]; 자리에 붙여 넣으세요.',
+    htmlDone:'저장·적용하고 index.html을 내려받았습니다. GitHub 저장소에 같은 이름으로 업로드(Commit)하면 모든 사용자에게 반영됩니다.',
+    stFile:'파일 기본값', stLocal:'이 브라우저 수정값',
+    stFileTip:'GitHub에 올라간 파일의 근무 데이터를 사용 중입니다.',
+    stLocalTip:'이 PC·브라우저에만 저장된 수정값을 사용 중입니다. 모든 사용자에게 반영하려면 수정 창에서 [GitHub용 index.html]을 내려받아 업로드하세요.',
+    help:'• 시간은 24시간제 HH:MM (예: 07:30). 자정 종료는 00:00 또는 24:00.<br>• 점심·휴게는 한 줄에 하나씩 <b>시작-종료</b> (예: 12:00-12:30). 공정별로 다르면 뒤에 공정 표기 (예: 12:30-13:00 IM).<br>• 자정을 넘기는 야간조는 <b>시작하는 날</b>의 요일을 체크합니다. 00시에 시작하지만 전날 근무로 보는 조(터키 C조)는 [전날 근무]를 체크합니다.<br>• 교대 순환(주 4일/3일 등)은 [주당 근무일]에 4,3 처럼 입력합니다. 비우면 체크한 요일 수로 계산합니다.<br>• ▲▼ 순서가 표·차트의 표시 순서입니다.'
+  },
+  en:{
+    btn:'✎ Edit Schedule', title:'Edit Work Schedule',
+    hint:'Click [Save & Apply] to update the converter, Timeline, Shift Overview, schedule table and PDF at once.',
+    start:'Start', end:'End', ext:'Not in MH (optional)', crew:'Crew name', groups:'No. of crews', pw:'Days per week (rotation)',
+    days:'Operating days', procs:'Processes · Options', prevDay:'Previous day (starts 00:00)',
+    note:'Remark (free text — shown as is in all languages)', notePh:'e.g. From Dec, night shift BT only', rks:'Existing remarks:',
+    up:'Up', down:'Down', del:'Delete', add:'+ Add shift', delAsk:'Delete this shift?',
+    same:'Start and end are the same', noDays:'Select at least one operating day', outside:'— outside working hours',
+    reset:'↺ File defaults', resetAsk:'Revert to the defaults in the published file? (applies after [Save & Apply])',
+    resetDone:'File defaults loaded. Click [Save & Apply] to apply.',
+    export:'Export JSON', import:'Import JSON', html:'⬇ index.html for GitHub', cancel:'Cancel', save:'Save & Apply',
+    discard:'You have unsaved changes. Close anyway?', errHead:'Please check the following:',
+    badFile:'Not a valid schedule data (JSON) file.', imported:'JSON loaded. Click [Save & Apply] to apply.',
+    fetchFail:'index.html cannot be generated when the page is opened as a local file. Paste the code below (copied to clipboard) between the DATA_START and DATA_END markers in index.html. Changes are already saved in this browser.',
+    noMarker:'DATA_START / DATA_END markers not found. Paste the code below in place of the existing const factories = [ … ];',
+    htmlDone:'Saved, applied and downloaded index.html. Upload (commit) it to the GitHub repository with the same name to update it for everyone.',
+    stFile:'File defaults', stLocal:'Edited in this browser',
+    stFileTip:'Using the schedule data in the published file.',
+    stLocalTip:'Using edits saved only in this PC/browser. To publish for everyone, download [index.html for GitHub] in the editor and upload it.',
+    help:'• Times in 24h HH:MM (e.g. 07:30). Midnight end: 00:00 or 24:00.<br>• Lunch/breaks: one per line as <b>start-end</b> (e.g. 12:00-12:30). Add processes if they differ (e.g. 12:30-13:00 IM).<br>• Night shifts crossing midnight: tick the day they <b>start</b>. For crews starting at 00:00 that belong to the previous day (Türkiye Crew C), tick [Previous day].<br>• Rotations (4/3 days etc.): enter 4,3 in [Days per week]. Leave empty to use the number of ticked days.<br>• The ▲▼ order is the display order in the table and chart.'
+  }
+};
+const et = k => (ED_TXT[lang] && ED_TXT[lang][k]) || ED_TXT.en[k] || k;
+const edClone  = v => JSON.parse(JSON.stringify(v));
+const edStable = v => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x))
+  ? Object.keys(x).sort().reduce((o, key) => { o[key] = x[key]; return o; }, {}) : x);
+const edIsNote = r => Array.isArray(r) && r[0] === '_txt';
+const edJS = v => JSON.stringify(v, null, 2).replace(/</g, '\\u003c');
+const edWinsTxt = arr => (arr || []).map(x => `${x[0]}-${x[1]}${x[2] ? ' ' + x[2].join(',') : ''}`).join('\n');
+let edData = null, edSel = 0;
+
+function edNormT(s) {
+  const m = String(s || '').trim().match(/^(\d{1,2})[:.](\d{2})$/);
+  if (!m) return null;
+  let h = +m[1]; const mi = +m[2];
+  if (h === 24 && mi === 0) h = 0;
+  return (h < 24 && mi < 60) ? `${pad(h)}:${pad(mi)}` : null;
+}
+function edParseWins(txt, onBad) {
+  const out = [];
+  String(txt || '').split(/[\n;]+/).map(s => s.trim()).filter(Boolean).forEach(line => {
+    const m = line.match(/^(\d{1,2}:\d{2})\s*[-~–]\s*(\d{1,2}:\d{2})\s*(.*)$/);
+    const a = m && edNormT(m[1]), b = m && edNormT(m[2]);
+    if (!a || !b || a === b) { onBad(line); return; }
+    const pr = m[3].toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+    out.push(pr.length ? [a, b, pr] : [a, b]);
+  });
+  return out;
+}
+
+// ── 화면 그리기 ──
+function edRowHTML(it, idx) {
+  const off = idx < 0;
+  const val = (raw, def) => esc(raw ?? def ?? '');
+  const chk = (f, v, on, label) => `<label class="ed-chk"><input type="checkbox" data-f="${f}" value="${v}"${on ? ' checked' : ''}>${label}</label>`;
+  const fl  = (cls, label, inner) => `<label class="ed-fl ${cls}"><span>${label}</span>${inner}</label>`;
+  const inp = (f, v, ph, cls = '') => `<input class="ed-in${cls}" data-f="${f}" value="${v}" placeholder="${ph}">`;
+  const days = [1, 2, 3, 4, 5, 6, 0].map(d => chk('day', d, (it.days || []).includes(d), wdName(d))).join('');
+  const rks  = (it.remarks || []).filter(r => !edIsNote(r));
+  const note = ((it.remarks || []).find(edIsNote) || [])[1];
+  const head = off
+    ? `<span class="pill cat-office">${t('office')}</span>`
+    : `<select class="ed-in" data-f="cat">${['day', 'swing', 'night'].map(c => `<option value="${c}"${it.cat === c ? ' selected' : ''}>${t(c)}</option>`).join('')}</select>
+       <span class="ed-tools">
+         <button type="button" data-act="up" title="${et('up')}">▲</button>
+         <button type="button" data-act="down" title="${et('down')}">▼</button>
+         <button type="button" data-act="del" class="danger" title="${et('del')}">✕</button>
+       </span>`;
+  return `
+  <div class="ed-row${it.inactive ? ' off' : ''}" data-idx="${idx}">
+    <div class="ed-rhead">${head}</div>
+    <div class="ed-grid">
+      ${fl('', et('start'), inp('start', val(it.start), '08:00', ' mono'))}
+      ${fl('', et('end'),   inp('end',   val(it.end),   '17:00', ' mono'))}
+      ${off
+        ? fl('s2', et('ext'), inp('ext', val(it._ext, it.ext ? it.ext.join('-') : ''), '17:00-18:00', ' mono'))
+        : fl('', et('crew'), inp('crew', val(it.crew), 'A'))
+          + fl('', et('groups'), `<input class="ed-in" type="number" min="1" max="9" data-f="groups" value="${val(it.groups)}">`)
+          + fl('', et('pw'), inp('pw', val(it._pw, it.perWeek ? it.perWeek.join(',') : ''), '4,3', ' mono'))}
+      <div class="ed-fl s3"><span>${et('days')}</span><div class="ed-chks">${days}</div></div>
+      ${off ? '' : `<div class="ed-fl s3"><span>${et('procs')}</span><div class="ed-chks">${BWI.map(p => chk('proc', p, (it.procs || []).includes(p), p)).join('')}${chk('prevDay', 1, it.prevDay, et('prevDay'))}${chk('inactive', 1, it.inactive, t('inactive'))}</div></div>`}
+      ${fl('s3', t('lgLunch'), `<textarea class="ed-in mono" rows="2" data-f="lunch" placeholder="12:00-13:00">${val(it._lt, edWinsTxt(it.lunch))}</textarea>`)}
+      ${fl('s3', t('lgRest'),  `<textarea class="ed-in mono" rows="2" data-f="rest" placeholder="10:00-10:10">${val(it._rt, edWinsTxt(it.rest))}</textarea>`)}
+      ${fl('s6', et('note'), inp('note', val(note), esc(et('notePh'))))}
+      ${rks.length ? `<div class="ed-rks">${et('rks')} ${rks.map((r, i) => `<span class="ed-rk">${esc(rmkText(r))}<button type="button" data-act="delrmk" data-i="${i}" title="${et('del')}">×</button></span>`).join('')}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function edRender() {
+  $('edSide').innerHTML = edData.map((f, i) =>
+    `<button type="button" class="ed-ent${i === edSel ? ' on' : ''}" style="--c:${f.color}" data-i="${i}">${f.flag} ${esc(fullName(f))}</button>`).join('');
+  const f = edData[edSel];
+  $('edBody').innerHTML = `
+    <div class="ed-ehead"><b>${f.flag} ${esc(fullName(f))}</b><span>${t('loc_' + f.loc)} · ${f.tz} · ${formatOffset(getParts(new Date(), f.tz).offsetMin)}</span></div>
+    ${edRowHTML(f.office, -1)}
+    ${f.shifts.map((s, i) => edRowHTML(s, i)).join('')}
+    <button type="button" class="ed-add" data-act="add">${et('add')}</button>
+    <div class="ed-help">${et('help')}</div>`;
+}
+
+// ── 입력값 읽기 (검증 전 원본 문자열 보관) ──
+function edCollect() {
+  const f = edData && edData[edSel]; if (!f) return;
+  $('edBody').querySelectorAll('.ed-row').forEach(row => {
+    const idx = +row.dataset.idx, it = idx < 0 ? f.office : f.shifts[idx];
+    if (!it) return;
+    const q = n => row.querySelector(`[data-f="${n}"]`);
+    const val = n => (q(n) ? q(n).value.trim() : '');
+    const checks = n => [...row.querySelectorAll(`[data-f="${n}"]:checked`)].map(x => x.value);
+    if (q('cat')) it.cat = val('cat');
+    it.start = val('start'); it.end = val('end');
+    it.days = checks('day').map(Number).sort((a, b) => a - b);
+    it._lt = q('lunch').value; it._rt = q('rest').value;
+    if (idx < 0) {
+      it._ext = val('ext');
+    } else {
+      const crew = val('crew'); if (crew) it.crew = crew; else delete it.crew;
+      const g = parseInt(val('groups'), 10); if (g > 0) it.groups = g; else delete it.groups;
+      it._pw = val('pw');
+      const pr = checks('proc'); if (pr.length) it.procs = pr; else delete it.procs;
+      if (q('prevDay').checked) it.prevDay = true; else delete it.prevDay;
+      if (q('inactive').checked) it.inactive = true; else delete it.inactive;
+    }
+    const note = val('note');
+    const keep = (it.remarks || []).filter(r => !edIsNote(r));
+    if (note) keep.push(['_txt', note]);
+    if (keep.length) it.remarks = keep; else delete it.remarks;
+  });
+}
+
+// ── 검증 + 정리 ──
+function edValidate(data) {
+  const errs = [], out = edClone(data);
+  out.forEach(f => {
+    f.office.cat = 'office';
+    [f.office, ...f.shifts].forEach((it, i) => {
+      const lbl = `${fullName(f)} · ${i === 0 ? t('office') : shiftLabel(it)}`;
+      const bad = m => errs.push(`${lbl} — ${m}`);
+      const s = edNormT(it.start), e = edNormT(it.end);
+      if (!s) bad(`${et('start')} "${it.start}"`); else it.start = s;
+      if (!e) bad(`${et('end')} "${it.end}"`);   else it.end = e;
+      if (s && e && s === e) bad(et('same'));
+      if (!it.days || !it.days.length) bad(et('noDays'));
+      const span = (s && e && s !== e) ? dur(s, e) : 0;
+      [['lunch', '_lt', 'lgLunch'], ['rest', '_rt', 'lgRest']].forEach(([k, rk, lk]) => {
+        if (it[rk] !== undefined) {
+          const w = edParseWins(it[rk], x => bad(`${t(lk)} "${x}"`));
+          if (w.length) it[k] = w; else delete it[k];
+        }
+        if (span) (it[k] || []).forEach(x => {
+          if (offIn(it, x[0]) + dur(x[0], x[1]) > span) bad(`${t(lk)} ${x[0]}–${x[1]} ${et('outside')}`);
+        });
+      });
+      if (it._ext !== undefined) {
+        if (!it._ext) delete it.ext;
+        else { const w = edParseWins(it._ext, x => bad(`${et('ext')} "${x}"`)); if (w[0]) it.ext = w[0].slice(0, 2); }
+      }
+      if (it._pw !== undefined) {
+        if (!it._pw) delete it.perWeek;
+        else {
+          const n = it._pw.split(/[,/\s]+/).filter(Boolean).map(Number);
+          if (n.some(x => !Number.isInteger(x) || x < 1 || x > 7)) bad(`${et('pw')} "${it._pw}"`); else it.perWeek = n;
+        }
+      }
+      delete it._lt; delete it._rt; delete it._ext; delete it._pw;
+    });
+  });
+  return { errs, out };
+}
+
+// ── 반영 / 저장 ──
+function edCommit(out) {
+  factories.splice(0, factories.length, ...edClone(out));
+  if (edStable(out) === edStable(DEFAULT_FACTORIES)) {
+    try { localStorage.removeItem(DATA_KEY); } catch (e) {}
+    dataSource = 'file';
+  } else {
+    try { localStorage.setItem(DATA_KEY, JSON.stringify({ sig: DEFAULT_SIG, data: out })); } catch (e) {}
+    dataSource = 'local';
+  }
+  applyStatic(); updateDisplay(); edStatus();
+  edData = edClone(factories);
+}
+function edDirty() {
+  edCollect();
+  const { errs, out } = edValidate(edData);
+  return errs.length > 0 || edStable(out) !== edStable(factories);
+}
+function edMsg(lines, ok) {
+  const b = $('edErr');
+  b.className = 'ed-err' + (ok ? ' ok' : '');
+  b.innerHTML = (ok ? '' : `<b>${et('errHead')}</b><br>`) + lines.map(esc).join('<br>');
+  b.hidden = false;
+}
+function edHideMsgs() { $('edErr').hidden = true; $('edCodeBox').hidden = true; }
+function edShowCode(out) {
+  const code = 'const factories = ' + edJS(out) + ';';
+  $('edCode').value = code; $('edCodeBox').hidden = false; $('edCode').select();
+  try { navigator.clipboard && navigator.clipboard.writeText(code).catch(() => {}); } catch (e) {}
+}
+function edDownload(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function edStatic() {
+  $('edTitle').textContent = et('title'); $('edHint').textContent = et('hint');
+  [['edReset', 'reset'], ['edExport', 'export'], ['edImport', 'import'], ['edHtml', 'html'], ['edCancel', 'cancel'], ['edSave', 'save']]
+    .forEach(([id, k]) => { $(id).textContent = et(k); });
+}
+function edStatus() {
+  const b = $('editBtn'), s = $('edState'); if (!b || !s) return;
+  b.textContent = et('btn');
+  s.className = 'ed-state ' + dataSource;
+  s.textContent = et(dataSource === 'local' ? 'stLocal' : 'stFile');
+  s.title = et(dataSource === 'local' ? 'stLocalTip' : 'stFileTip');
+}
+function edOpen() {
+  edData = edClone(factories);
+  edSel = Math.max(0, edData.findIndex(f => f.id === selectedBase));
+  edStatic(); edHideMsgs(); edRender();
+  $('edOverlay').hidden = false; document.body.style.overflow = 'hidden';
+}
+function edClose(force) {
+  if (!force && edDirty() && !confirm(et('discard'))) return;
+  $('edOverlay').hidden = true; document.body.style.overflow = '';
+}
+
+// ── 이벤트 ──
+$('editBtn').addEventListener('click', edOpen);
+$('edClose').addEventListener('click', () => edClose());
+$('edCancel').addEventListener('click', () => edClose());
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('edOverlay').hidden) edClose(); });
+
+$('edSide').addEventListener('click', e => {
+  const b = e.target.closest('.ed-ent'); if (!b) return;
+  edCollect(); edSel = +b.dataset.i; edRender(); $('edBody').scrollTop = 0;
+});
+
+$('edBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  edCollect();
+  const f = edData[edSel], act = b.dataset.act;
+  if (act === 'add') {
+    f.shifts.push({ cat:'day', start:'08:00', end:'17:00', days:[1, 2, 3, 4, 5], procs:[...BWI] });
+  } else {
+    const idx = +b.closest('.ed-row').dataset.idx;
+    const it = idx < 0 ? f.office : f.shifts[idx];
+    if (act === 'up' && idx > 0) [f.shifts[idx - 1], f.shifts[idx]] = [f.shifts[idx], f.shifts[idx - 1]];
+    if (act === 'down' && idx < f.shifts.length - 1) [f.shifts[idx + 1], f.shifts[idx]] = [f.shifts[idx], f.shifts[idx + 1]];
+    if (act === 'del') { if (!confirm(et('delAsk'))) return; f.shifts.splice(idx, 1); }
+    if (act === 'delrmk') {
+      const keep = (it.remarks || []).filter(r => !edIsNote(r));
+      keep.splice(+b.dataset.i, 1);
+      const all = [...keep, ...(it.remarks || []).filter(edIsNote)];
+      if (all.length) it.remarks = all; else delete it.remarks;
+    }
+  }
+  edRender();
+});
+
+$('edSave').addEventListener('click', () => {
+  edCollect();
+  const { errs, out } = edValidate(edData);
+  if (errs.length) return edMsg(errs);
+  edCommit(out); edClose(true);
+});
+
+$('edReset').addEventListener('click', () => {
+  if (!confirm(et('resetAsk'))) return;
+  edData = edClone(DEFAULT_FACTORIES); edHideMsgs(); edRender(); edMsg([et('resetDone')], true);
+});
+
+$('edExport').addEventListener('click', () => {
+  edCollect();
+  const { errs, out } = edValidate(edData);
+  if (errs.length) return edMsg(errs);
+  edDownload(`CSWind_ShiftData_${localYMD('')}.json`, JSON.stringify(out, null, 2), 'application/json');
+});
+
+$('edImport').addEventListener('click', () => $('edFile').click());
+$('edFile').addEventListener('change', e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!Array.isArray(d) || !d.length || !d.every(f => f && f.id && f.tz && f.office && Array.isArray(f.shifts))) throw 0;
+      edData = d; edSel = 0; edHideMsgs(); edRender(); edMsg([et('imported')], true);
+    } catch (x) { edMsg([et('badFile')]); }
+  };
+  r.readAsText(file, 'utf-8');
+});
+
+$('edHtml').addEventListener('click', async () => {
+  edCollect();
+  const { errs, out } = edValidate(edData);
+  if (errs.length) return edMsg(errs);
+  edCommit(out); edHideMsgs(); edRender();
+  let src = null;
+  try {
+    if (location.protocol.startsWith('http')) {
+      const r = await fetch(location.href.split('#')[0], { cache:'no-store' });
+      if (r.ok) src = await r.text();
+    }
+  } catch (e) {}
+  if (!src) { edMsg([et('fetchFail')], true); edShowCode(out); return; }
+  const S = '// @@DATA_' + 'START', E = '// @@DATA_' + 'END';
+  const a = src.indexOf(S), b = src.indexOf(E);
+  if (a < 0 || b < a) { edMsg([et('noMarker')]); edShowCode(out); return; }
+  const cut = src.indexOf('\n', a) + 1;
+  edDownload('index.html', src.slice(0, cut) + 'const factories = ' + edJS(out) + ';\n' + src.slice(b), 'text/html');
+  edMsg([et('htmlDone')], true);
+});
+
+$('langSelect').addEventListener('change', () => setTimeout(edStatus, 0));
+edStatus();
 
 init();
 </script>
