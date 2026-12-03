@@ -1,920 +1,1212 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>씨에스윈드 글로벌 공장 시간대</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-start:       #0a0f1e;
-            --bg-end:         #0f2444;
-            --card-bg:        rgba(255, 255, 255, 0.055);
-            --card-border:    rgba(255, 255, 255, 0.10);
-            --card-hover-bg:  rgba(255, 255, 255, 0.09);
-            --card-selected:  rgba(99, 179, 237, 0.25);
-            --accent-blue:    #63b3ed;
-            --accent-indigo:  #818cf8;
-            --accent-green:   #34d399;
-            --accent-yellow:  #fbbf24;
-            --accent-red:     #f87171;
-            --text-primary:   #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted:     #64748b;
-            --input-bg:       rgba(255, 255, 255, 0.07);
-            --input-border:   rgba(255, 255, 255, 0.14);
-            --input-focus:    rgba(99, 179, 237, 0.5);
-            --timeline-line:  rgba(255, 255, 255, 0.15);
-            --shadow-card:    0 8px 32px rgba(0, 0, 0, 0.45);
-            --radius-card:    16px;
-            --radius-sm:      10px;
-            --transition:     all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS Wind Global Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-start:#0a0f1e; --bg-end:#0f2444;
+  --card-bg:rgba(255,255,255,0.055); --card-border:rgba(255,255,255,0.10);
+  --card-hover-bg:rgba(255,255,255,0.09); --card-selected:rgba(99,179,237,0.25);
+  --accent-blue:#63b3ed; --accent-indigo:#818cf8; --accent-green:#34d399;
+  --accent-yellow:#fbbf24; --accent-orange:#fb923c; --accent-red:#f87171;
+  --text-primary:#f1f5f9; --text-secondary:#94a3b8; --text-muted:#64748b;
+  --input-bg:rgba(255,255,255,0.07); --input-border:rgba(255,255,255,0.14);
+  --input-focus:rgba(99,179,237,0.5);
+  --shadow-card:0 8px 32px rgba(0,0,0,0.45);
+  --radius-card:16px; --radius-sm:10px;
+  --transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  --label-w:190px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter','Segoe UI','Malgun Gothic','Microsoft YaHei','PingFang SC',sans-serif;background:linear-gradient(145deg,var(--bg-start) 0%,var(--bg-end) 100%);background-attachment:fixed;min-height:100vh;padding:1.25rem;color:var(--text-primary);position:relative;overflow-x:hidden;}
+body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;}
+body::before{width:600px;height:600px;background:radial-gradient(circle,rgba(99,179,237,0.07) 0%,transparent 70%);top:-150px;right:-100px;}
+body::after{width:500px;height:500px;background:radial-gradient(circle,rgba(129,140,248,0.07) 0%,transparent 70%);bottom:-100px;left:-100px;}
+.container{max-width:1440px;margin:0 auto;position:relative;z-index:1;}
+.glass-card{background:var(--card-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--card-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card);}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+/* 헤더 */
+.header-card{padding:1.1rem 1.5rem;margin-bottom:1.25rem;}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;}
+.header-brand{display:flex;align-items:center;gap:0.75rem;}
+.brand-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent-blue),var(--accent-indigo));border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(99,179,237,0.35);flex-shrink:0;}
+.brand-icon svg{width:22px;height:22px;color:#fff;}
+.brand-text h1{font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;line-height:1.2;}
+.brand-text p{font-size:0.7rem;color:var(--text-muted);letter-spacing:0.06em;margin-top:1px;}
+.dst-status-area{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;}
+.dst-label-text{font-size:0.65rem;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-right:0.25rem;}
+.dst-badge{font-size:0.68rem;font-weight:600;padding:0.3rem 0.75rem;border-radius:9999px;white-space:nowrap;}
+.dst-badge.active{background:rgba(52,211,153,0.15);color:var(--accent-green);border:1px solid rgba(52,211,153,0.35);}
+.dst-badge.inactive{background:rgba(100,116,139,0.15);color:var(--text-muted);border:1px solid rgba(100,116,139,0.25);}
+.lang-select{margin-left:0.5rem;padding:0.32rem 0.7rem;font-family:inherit;font-size:0.72rem;font-weight:600;background:var(--input-bg);border:1px solid var(--input-border);border-radius:9999px;color:var(--text-primary);outline:none;cursor:pointer;}
+.lang-select option{background:#1e293b;}
+.tabs{display:flex;gap:0.4rem;border-top:1px solid var(--card-border);padding-top:0.9rem;}
+.tab-btn{font-family:inherit;font-size:0.8rem;font-weight:600;padding:0.5rem 1.1rem;border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;color:var(--text-secondary);cursor:pointer;transition:var(--transition);}
+.tab-btn:hover{background:rgba(255,255,255,0.05);}
+.tab-btn.on{background:rgba(99,179,237,0.18);border-color:rgba(99,179,237,0.4);color:var(--text-primary);}
+.tab-panel{display:none;}
+.tab-panel.on{display:block;}
 
-        body {
-            font-family: 'Inter', 'Segoe UI', sans-serif;
-            background: linear-gradient(145deg, var(--bg-start) 0%, var(--bg-end) 100%);
-            background-attachment: fixed;
-            min-height: 100vh;
-            padding: 1.25rem;
-            color: var(--text-primary);
-            position: relative;
-            overflow-x: hidden;
-        }
+/* 컨트롤 */
+.controls-card{padding:1rem 1.5rem;margin-bottom:1.25rem;}
+.controls{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:0.875rem;margin-bottom:0.9rem;align-items:end;}
+.control-group{display:flex;flex-direction:column;gap:0.35rem;}
+.control-label{font-size:0.68rem;font-weight:600;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;}
+.control-input{padding:0.6rem 0.875rem;font-size:0.875rem;font-family:inherit;font-weight:500;background:var(--input-bg);border:1px solid var(--input-border);border-radius:var(--radius-sm);color:var(--text-primary);outline:none;transition:var(--transition);-webkit-appearance:none;}
+.control-input:focus{border-color:var(--accent-blue);background:rgba(99,179,237,0.08);box-shadow:0 0 0 3px var(--input-focus);}
+.control-input option{background:#1e293b;color:var(--text-primary);}
+.btn{padding:0.62rem 1.1rem;font-family:inherit;font-size:0.8rem;font-weight:600;color:var(--accent-blue);background:rgba(99,179,237,0.1);border:1px solid rgba(99,179,237,0.35);border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap;}
+.btn:hover{background:rgba(99,179,237,0.2);}
+.info-bar{display:flex;align-items:center;gap:0.5rem;background:rgba(99,179,237,0.08);border:1px solid rgba(99,179,237,0.2);border-radius:var(--radius-sm);padding:0.5rem 0.875rem;font-size:0.75rem;color:var(--accent-blue);}
+.info-bar svg{width:14px;height:14px;flex-shrink:0;opacity:0.8;}
 
-        /* 배경 장식 원 */
-        body::before, body::after {
-            content: '';
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(100px);
-            pointer-events: none;
-            z-index: 0;
-        }
-        body::before {
-            width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(99,179,237,0.07) 0%, transparent 70%);
-            top: -150px; right: -100px;
-        }
-        body::after {
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(129,140,248,0.07) 0%, transparent 70%);
-            bottom: -100px; left: -100px;
-        }
+/* 공장 카드 */
+.factories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.875rem;margin-bottom:1.25rem;}
+.factory-card{background:var(--card-bg);backdrop-filter:blur(20px);border:1px solid var(--card-border);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:1rem 1.1rem;transition:var(--transition);position:relative;overflow:hidden;cursor:pointer;}
+.factory-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;opacity:0;transition:var(--transition);}
+.factory-card.working::before{background:linear-gradient(90deg,transparent,var(--accent-green),transparent);opacity:1;}
+.factory-card:hover{background:var(--card-hover-bg);border-color:rgba(255,255,255,0.18);transform:translateY(-3px);}
+.factory-card.selected{background:var(--card-selected);border-color:rgba(99,179,237,0.5);box-shadow:0 0 0 1px rgba(99,179,237,0.4),0 12px 40px rgba(99,179,237,0.2);}
+.factory-card.selected::before{background:linear-gradient(90deg,transparent,var(--accent-blue),transparent);opacity:1;}
+.factory-name{display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;}
+.factory-flag{font-size:1.2rem;line-height:1;}
+.factory-code{font-size:0.95rem;font-weight:700;letter-spacing:0.02em;}
+.sub-tag{font-size:0.6rem;font-weight:700;padding:0.12rem 0.45rem;border-radius:5px;background:rgba(255,255,255,0.1);color:var(--text-primary);}
+.factory-location{font-size:0.72rem;color:var(--text-secondary);}
+.dst-card-tag{margin-left:auto;font-size:0.6rem;font-weight:700;padding:0.18rem 0.5rem;border-radius:9999px;white-space:nowrap;background:rgba(251,191,36,0.12);color:var(--accent-yellow);border:1px solid rgba(251,191,36,0.28);}
+.time-display{margin-top:0.7rem;font-family:'Roboto Mono',monospace;font-size:2rem;font-weight:700;background:linear-gradient(135deg,var(--accent-blue) 0%,var(--accent-indigo) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums;}
+.factory-card.selected .time-display{background:linear-gradient(135deg,#93c5fd 0%,var(--accent-blue) 100%);-webkit-background-clip:text;background-clip:text;}
+.date-display{display:flex;align-items:center;gap:0.4rem;margin-top:0.4rem;}
+.day-of-week{font-size:0.72rem;font-weight:600;color:var(--text-secondary);}
+.date-text{font-size:0.72rem;color:var(--text-muted);}
+.tz-offset{font-size:0.62rem;color:var(--text-muted);font-family:'Roboto Mono',monospace;margin-left:auto;}
+.status-rows{margin-top:0.7rem;padding-top:0.6rem;border-top:1px solid var(--card-border);display:flex;flex-direction:column;gap:0.35rem;}
+.status-row{display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;}
+.status-label{font-size:0.64rem;font-weight:600;color:var(--text-muted);min-width:3.6rem;flex-shrink:0;}
+.status-badge{font-size:0.62rem;font-weight:700;padding:0.18rem 0.55rem;border-radius:9999px;white-space:nowrap;}
+.status-work{background:rgba(52,211,153,0.15);color:var(--accent-green);border:1px solid rgba(52,211,153,0.3);}
+.status-lunch{background:rgba(251,146,60,0.14);color:var(--accent-orange);border:1px solid rgba(251,146,60,0.35);}
+.status-rest{background:rgba(251,191,36,0.12);color:var(--accent-yellow);border:1px solid rgba(251,191,36,0.3);}
+.status-off{background:rgba(100,116,139,0.15);color:var(--text-muted);border:1px solid rgba(100,116,139,0.2);}
+.shift-names{font-size:0.66rem;color:var(--text-secondary);}
 
-        .container {
-            max-width: 1440px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
+/* 차트 */
+.sched-container{padding:1.5rem;}
+.section-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;}
+.section-header h2{font-size:0.75rem;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;}
+.section-header-line{flex:1;height:1px;background:var(--card-border);}
+.sched-toolbar{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;flex-wrap:wrap;}
+.seg{display:inline-flex;background:var(--input-bg);border:1px solid var(--input-border);border-radius:9999px;padding:3px;}
+.seg button{border:0;background:transparent;color:var(--text-secondary);font-family:inherit;font-size:0.72rem;font-weight:600;padding:0.35rem 0.9rem;border-radius:9999px;cursor:pointer;}
+.seg button.on{background:rgba(99,179,237,0.25);color:var(--text-primary);}
+.legend{display:flex;gap:0.9rem;font-size:0.66rem;color:var(--text-muted);margin-left:auto;flex-wrap:wrap;align-items:center;}
+.legend i{display:inline-block;width:18px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle;}
+.g-row{display:grid;grid-template-columns:var(--label-w) 1fr;align-items:center;min-height:30px;}
+.g-label{padding-right:0.6rem;overflow:hidden;}
+.g-label .l1{font-size:0.7rem;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.g-label .l2{font-size:0.58rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.g-label .l2 .na{color:var(--accent-red);}
+.g-scale{position:relative;height:34px;}
+.g-tick{position:absolute;bottom:2px;font-family:'Roboto Mono',monospace;font-size:0.6rem;color:var(--text-muted);}
+.g-nowlabel{position:absolute;top:0;transform:translateX(-50%);font-family:'Roboto Mono',monospace;font-size:0.62rem;font-weight:700;color:#fff;background:var(--accent-red);padding:1px 6px;border-radius:4px;z-index:5;}
+.g-block{padding:0.6rem 0 0.5rem;border-top:1px solid var(--card-border);transition:opacity 0.3s;}
+.g-block.dim{opacity:0.5;}
+.g-head{display:flex;align-items:baseline;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.3rem;}
+.g-head b{font-size:0.82rem;}
+.g-head .loc{font-size:0.7rem;color:var(--text-secondary);}
+.g-head .meta{font-size:0.64rem;color:var(--text-muted);}
+.g-tag{font-size:0.6rem;font-weight:700;padding:0.12rem 0.5rem;border-radius:9999px;}
+.g-tag.off{background:rgba(100,116,139,0.25);color:var(--text-secondary);}
+.g-tag.prod{background:rgba(251,191,36,0.12);color:var(--accent-yellow);}
+.g-tag.on{background:rgba(52,211,153,0.15);color:var(--accent-green);}
+.g-track{position:relative;height:24px;background-color:rgba(255,255,255,0.02);background-image:linear-gradient(90deg,rgba(255,255,255,0.07) 1px,transparent 1px);background-size:calc(100% / 24) 100%;}
+.g-bar{position:absolute;top:3px;bottom:3px;border-radius:4px;}
+.g-bar.office{border:1.5px solid;}
+.g-bar.ext{border:1.5px dashed;background:transparent;opacity:0.7;}
+.g-bar.live{box-shadow:0 0 0 2px #fff,0 0 10px rgba(255,255,255,0.4);z-index:1;}
+.g-lunch{position:absolute;top:3px;bottom:3px;background:repeating-linear-gradient(45deg,rgba(251,146,60,0.95) 0 3px,rgba(15,23,42,0.6) 3px 6px);z-index:2;}
+.g-lunch.part{opacity:0.55;}
+.g-rest{position:absolute;top:3px;bottom:3px;background:repeating-linear-gradient(90deg,rgba(253,224,71,0.95) 0 2px,rgba(15,23,42,0.55) 2px 4px);z-index:2;}
+.g-text{position:absolute;top:3px;bottom:3px;display:flex;align-items:center;justify-content:center;font-family:'Roboto Mono',monospace;font-size:0.6rem;font-weight:700;color:#fff;text-shadow:0 0 3px rgba(0,0,0,0.9);white-space:nowrap;overflow:hidden;pointer-events:none;z-index:3;}
+.g-now{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent-red);box-shadow:0 0 6px var(--accent-red);pointer-events:none;z-index:4;}
+.g-notes{font-size:0.62rem;color:var(--text-muted);margin:0.3rem 0 0 var(--label-w);line-height:1.5;}
+.g-foot{font-size:0.64rem;color:var(--text-muted);margin-top:0.9rem;line-height:1.6;}
 
-        /* ── 글래스 카드 공통 ── */
-        .glass-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            border-radius: var(--radius-card);
-            box-shadow: var(--shadow-card);
-        }
+/* 타임라인 */
+.tl-container{padding:1.25rem 1.5rem 0.75rem;margin-bottom:1.25rem;}
+.tl-wrap{position:relative;height:190px;margin:0 0.75rem;}
+.tl-axis{position:absolute;left:-0.75rem;right:-0.75rem;top:95px;height:2px;background:linear-gradient(90deg,transparent,rgba(99,179,237,0.55) 6%,rgba(99,179,237,0.55) 94%,transparent);}
+.tl-tick{position:absolute;top:92px;width:1px;height:8px;margin-left:-0.5px;background:rgba(148,163,184,0.35);}
+.tl-tick.major{top:90px;height:12px;background:rgba(148,163,184,0.75);}
+.tl-tlabel{position:absolute;top:106px;transform:translateX(-50%);font-family:'Roboto Mono',monospace;font-size:0.55rem;color:rgba(148,163,184,0.4);white-space:nowrap;}
+.tl-tlabel.major{color:var(--text-secondary);font-weight:600;}
+.tl-pin{position:absolute;top:88px;width:2px;height:16px;margin-left:-1px;border-radius:1px;opacity:0.8;}
+.tl-pin.sel{top:82px;height:28px;width:3px;margin-left:-1.5px;opacity:1;box-shadow:0 0 10px currentColor;}
+.tl-mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;white-space:nowrap;}
+.tl-mk.up{top:6px;}
+.tl-mk.down{top:124px;}
+.tl-code{font-size:0.66rem;font-weight:700;padding:0.22rem 0.6rem;border-radius:6px;border:1px solid;transition:var(--transition);}
+.tl-mk:hover .tl-code{filter:brightness(1.35);}
+.tl-mk.sel .tl-code{box-shadow:0 0 0 1px currentColor,0 0 14px currentColor;}
+.tl-time{font-family:'Roboto Mono',monospace;font-size:0.76rem;font-weight:700;}
+.tl-wd{font-size:0.56rem;color:var(--text-muted);}
+/* 근무 기준표 */
+.table-card{padding:1.5rem;}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--card-border);border-radius:12px;}
+table.ws{width:100%;min-width:1180px;border-collapse:separate;border-spacing:0;font-size:0.74rem;}
+.ws th{position:sticky;top:0;background:#14223f;color:var(--text-secondary);font-weight:600;font-size:0.64rem;letter-spacing:0.05em;text-transform:uppercase;text-align:left;padding:0.7rem 0.75rem;border-bottom:1px solid var(--card-border);white-space:nowrap;z-index:1;}
+.ws td{padding:0.6rem 0.75rem;border-bottom:1px solid rgba(255,255,255,0.06);vertical-align:middle;}
+.ws tbody.ent-group:nth-of-type(even) td{background:rgba(255,255,255,0.018);}
+.ws tbody.ent-group tr:last-child td{border-bottom:1px solid rgba(255,255,255,0.16);}
+.ws tbody.ent-group:last-of-type tr:last-child td{border-bottom:0;}
+.ws td.ent{border-left:4px solid;background:rgba(255,255,255,0.035) !important;min-width:130px;vertical-align:top;}
+.ent .nm{display:flex;align-items:center;gap:0.35rem;font-weight:700;font-size:0.88rem;flex-wrap:wrap;}
+.ent .lc{font-size:0.7rem;color:var(--text-secondary);margin-top:0.2rem;}
+.ent .tz{font-size:0.6rem;color:var(--text-muted);font-family:'Roboto Mono',monospace;margin-top:0.15rem;}
+.pill{display:inline-block;padding:0.2rem 0.6rem;border-radius:9999px;font-size:0.66rem;font-weight:700;white-space:nowrap;}
+.cat-office{background:rgba(99,179,237,0.15);color:#93c5fd;border:1px solid rgba(99,179,237,0.35);}
+.cat-day{background:rgba(251,191,36,0.13);color:#fcd34d;border:1px solid rgba(251,191,36,0.35);}
+.cat-swing{background:rgba(251,146,60,0.13);color:#fdba74;border:1px solid rgba(251,146,60,0.35);}
+.cat-night{background:rgba(129,140,248,0.16);color:#c7d2fe;border:1px solid rgba(129,140,248,0.4);}
+.crew-sub{display:block;font-size:0.62rem;color:var(--text-secondary);margin-top:0.25rem;}
+.mono{font-family:'Roboto Mono',monospace;white-space:nowrap;}
+.t-strong{font-weight:700;color:var(--text-primary);}
+.t-act{color:var(--accent-green);font-weight:600;}
+.t-sub{font-size:0.62rem;color:var(--text-muted);}
+.t-ext{font-size:0.62rem;color:var(--text-secondary);border:1px dashed rgba(148,163,184,0.5);border-radius:4px;padding:0 0.3rem;display:inline-block;margin-top:0.2rem;}
+.win{font-family:'Roboto Mono',monospace;white-space:nowrap;line-height:1.55;}
+.win .pr{font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--text-muted);margin-left:0.25rem;}
+.chip{display:inline-block;padding:0.05rem 0.4rem;border-radius:4px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);font-size:0.6rem;margin:0 0.2rem 0.2rem 0;font-family:'Roboto Mono',monospace;color:var(--text-primary);}
+.rmk{color:var(--text-secondary);font-size:0.68rem;line-height:1.5;}
+.rmk div::before{content:'▸ ';color:var(--text-muted);}
+.ws tr.inactive td:not(.ent){color:var(--text-muted);}
+.ws tr.inactive td:not(.ent) .mono,.ws tr.inactive td:not(.ent) .win{text-decoration:line-through;}
+.tag-inactive{display:inline-block;font-size:0.58rem;font-weight:700;padding:0.1rem 0.45rem;border-radius:9999px;background:rgba(248,113,113,0.15);color:var(--accent-red);border:1px solid rgba(248,113,113,0.35);margin-left:0.3rem;}
+.tbl-note{font-size:0.66rem;color:var(--text-muted);margin-top:0.9rem;line-height:1.7;}
+.print-head{display:none;}
 
-        /* ── 헤더 ── */
-        .header-card {
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1.25rem;
-        }
+.signature{position:fixed;bottom:22px;right:28px;font-family:'Dancing Script',cursive;font-size:1.1rem;color:rgba(148,163,184,0.5);z-index:1000;pointer-events:none;}
 
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1.25rem;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
+@media (max-width:1200px){.factories-grid{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:900px){.controls{grid-template-columns:repeat(2,1fr);}.factories-grid{grid-template-columns:repeat(2,1fr);}.legend{margin-left:0;}}
+@media (max-width:600px){body{padding:0.75rem;}:root{--label-w:110px;}.controls{grid-template-columns:1fr;}.factories-grid{grid-template-columns:1fr;}.header-top{flex-direction:column;align-items:flex-start;}.time-display{font-size:1.75rem;}.g-text{font-size:0.5rem;}}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px;}
+input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(0.6);cursor:pointer;}
 
-        .header-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 16px rgba(99,179,237,0.35);
-            flex-shrink: 0;
-        }
-
-        .brand-icon svg {
-            width: 22px;
-            height: 22px;
-            color: white;
-        }
-
-        .brand-text h1 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-            line-height: 1.2;
-        }
-
-        .brand-text p {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            margin-top: 1px;
-        }
-
-        /* DST 뱃지 영역 */
-        .dst-status-area {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .dst-label-text {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-right: 0.25rem;
-        }
-
-        .dst-badge {
-            font-size: 0.68rem;
-            font-weight: 600;
-            padding: 0.3rem 0.75rem;
-            border-radius: 9999px;
-            white-space: nowrap;
-            letter-spacing: 0.02em;
-            transition: var(--transition);
-        }
-
-        .dst-badge.active {
-            background: rgba(52, 211, 153, 0.15);
-            color: var(--accent-green);
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            box-shadow: 0 0 10px rgba(52, 211, 153, 0.15);
-        }
-
-        .dst-badge.inactive {
-            background: rgba(100, 116, 139, 0.15);
-            color: var(--text-muted);
-            border: 1px solid rgba(100, 116, 139, 0.25);
-        }
-
-        /* 컨트롤 영역 */
-        .controls {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.875rem;
-            margin-bottom: 1rem;
-        }
-
-        .control-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-        }
-
-        .control-label {
-            font-size: 0.68rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .control-input {
-            padding: 0.6rem 0.875rem;
-            font-size: 0.875rem;
-            font-family: 'Inter', sans-serif;
-            font-weight: 500;
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            border-radius: var(--radius-sm);
-            color: var(--text-primary);
-            outline: none;
-            transition: var(--transition);
-            -webkit-appearance: none;
-        }
-
-        .control-input:focus {
-            border-color: var(--accent-blue);
-            background: rgba(99, 179, 237, 0.08);
-            box-shadow: 0 0 0 3px var(--input-focus);
-        }
-
-        .control-input option {
-            background: #1e293b;
-            color: var(--text-primary);
-        }
-
-        /* 인포 박스 */
-        .info-bar {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(99, 179, 237, 0.08);
-            border: 1px solid rgba(99, 179, 237, 0.2);
-            border-radius: var(--radius-sm);
-            padding: 0.5rem 0.875rem;
-            font-size: 0.75rem;
-            color: var(--accent-blue);
-        }
-
-        .info-bar svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-            opacity: 0.8;
-        }
-
-        /* ── 공장 카드 그리드 ── */
-        .factories-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.875rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .factory-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border);
-            border-radius: var(--radius-card);
-            box-shadow: var(--shadow-card);
-            padding: 1rem 1.1rem;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* 상단 accent 라인 */
-        .factory-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2.5px;
-            background: linear-gradient(90deg, transparent, rgba(99,179,237,0.3), transparent);
-            border-radius: var(--radius-card) var(--radius-card) 0 0;
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .factory-card.working::before {
-            background: linear-gradient(90deg, transparent, var(--accent-green), transparent);
-            opacity: 1;
-        }
-
-        .factory-card:hover {
-            background: var(--card-hover-bg);
-            border-color: rgba(255, 255, 255, 0.18);
-            transform: translateY(-3px);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-        }
-
-        .factory-card.selected {
-            background: var(--card-selected);
-            border-color: rgba(99, 179, 237, 0.5);
-            box-shadow: 0 0 0 1px rgba(99,179,237,0.4), 0 12px 40px rgba(99,179,237,0.2);
-        }
-
-        .factory-card.selected::before {
-            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
-            opacity: 1;
-        }
-
-        .factory-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.75rem;
-        }
-
-        .factory-info { flex: 1; }
-
-        .factory-name {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .factory-flag { font-size: 1.2rem; line-height: 1; }
-
-        .factory-code {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: 0.02em;
-        }
-
-        .factory-location {
-            font-size: 0.72rem;
-            color: var(--text-secondary);
-            font-weight: 400;
-            margin-left: 1.6rem;
-        }
-
-        .factory-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-            margin-top: 0.35rem;
-            margin-left: 1.6rem;
-            flex-wrap: wrap;
-        }
-
-        .status-badge {
-            font-size: 0.62rem;
-            font-weight: 700;
-            padding: 0.18rem 0.55rem;
-            border-radius: 9999px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .status-work {
-            background: rgba(52, 211, 153, 0.15);
-            color: var(--accent-green);
-            border: 1px solid rgba(52, 211, 153, 0.3);
-        }
-
-        .status-off {
-            background: rgba(100, 116, 139, 0.15);
-            color: var(--text-muted);
-            border: 1px solid rgba(100, 116, 139, 0.2);
-        }
-
-        .dst-card-tag {
-            font-size: 0.6rem;
-            font-weight: 700;
-            padding: 0.18rem 0.5rem;
-            border-radius: 9999px;
-            letter-spacing: 0.03em;
-            white-space: nowrap;
-            background: rgba(251, 191, 36, 0.12);
-            color: var(--accent-yellow);
-            border: 1px solid rgba(251, 191, 36, 0.28);
-        }
-
-        .factory-time { margin-top: 0.5rem; }
-
-        .time-display {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 2rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-indigo) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -0.02em;
-            line-height: 1;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .factory-card.selected .time-display {
-            background: linear-gradient(135deg, #93c5fd 0%, var(--accent-blue) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-        }
-
-        .date-display {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin-top: 0.4rem;
-        }
-
-        .day-of-week {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
-        .date-text {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-        }
-
-        .tz-offset {
-            font-size: 0.62rem;
-            color: var(--text-muted);
-            font-family: 'Roboto Mono', monospace;
-            margin-left: auto;
-        }
-
-        /* ── 타임라인 ── */
-        .timeline-container {
-            padding: 1.5rem 1.5rem 1.25rem;
-        }
-
-        .timeline-header {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .timeline-header h2 {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        .timeline-header-line {
-            flex: 1;
-            height: 1px;
-            background: var(--card-border);
-        }
-
-        .timeline-wrapper {
-            position: relative;
-            padding: 56px 24px 72px;
-        }
-
-        /* ── 서명 ── */
-        .signature {
-            position: fixed;
-            bottom: 22px;
-            right: 28px;
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.1rem;
-            color: rgba(148, 163, 184, 0.5);
-            z-index: 1000;
-            pointer-events: none;
-            letter-spacing: 0.02em;
-        }
-
-        /* ── 반응형 ── */
-        @media (max-width: 1200px) {
-            .factories-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-        @media (max-width: 900px) {
-            .controls { grid-template-columns: repeat(2, 1fr); }
-            .factories-grid { grid-template-columns: repeat(2, 1fr); }
-            .dst-status-area { flex-wrap: wrap; }
-        }
-        @media (max-width: 600px) {
-            body { padding: 0.75rem; }
-            .controls { grid-template-columns: 1fr; }
-            .factories-grid { grid-template-columns: 1fr; }
-            .header-top { flex-direction: column; align-items: flex-start; }
-            .time-display { font-size: 1.75rem; }
-        }
-
-        /* ── 스크롤바 ── */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
-
-        /* ── input date/time 다크모드 커서색 ── */
-        input[type="date"]::-webkit-calendar-picker-indicator,
-        input[type="time"]::-webkit-calendar-picker-indicator {
-            filter: invert(0.6);
-            cursor: pointer;
-        }
-    </style>
+/* ── 인쇄 (A4 가로) ── */
+@media print{
+  @page{size:A4 landscape;margin:9mm;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  html,body{background:#fff !important;color:#111 !important;}
+  body{padding:0;min-height:0;}
+  body::before,body::after,.signature,.header-card,#panelConv,.section-header{display:none !important;}
+  #panelTable{display:block !important;}
+  .container{max-width:none;}
+  .glass-card{background:#fff !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;}
+  .print-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f2444;padding-bottom:3mm;margin-bottom:4mm;}
+  .print-head .ph-title{font-size:14pt;font-weight:700;color:#0f2444;}
+  .print-head .ph-brand{font-size:8pt;color:#475569;letter-spacing:0.08em;text-transform:uppercase;}
+  .print-head .ph-date{font-size:8pt;color:#475569;}
+  .tbl-wrap{overflow:visible;border:1px solid #94a3b8;border-radius:0;}
+  table.ws{min-width:0;font-size:7.3pt;}
+  thead{display:table-header-group;}
+  tbody.ent-group{break-inside:avoid;page-break-inside:avoid;}
+  .ws th{position:static;background:#e2e8f0 !important;color:#0f2444;font-size:6.6pt;padding:1.8mm 2mm;border-bottom:1px solid #94a3b8;}
+  .ws td{color:#111;padding:1.5mm 2mm;border-bottom:1px solid #d1d5db;background:#fff !important;}
+  .ws tbody.ent-group tr:last-child td{border-bottom:1.2px solid #64748b;}
+  .ws td.ent{background:#f1f5f9 !important;}
+  .ent .lc,.ent .tz,.t-sub,.rmk,.win .pr,.crew-sub,.rmk div::before{color:#475569;}
+  .t-strong{color:#111;}
+  .t-act{color:#047857;}
+  .t-ext{color:#334155;border-color:#94a3b8;}
+  .chip{background:#f1f5f9;border-color:#cbd5e1;color:#111;}
+  .sub-tag{background:#e2e8f0;color:#111;}
+  .cat-office{background:#dbeafe;color:#1e40af;border-color:#93c5fd;}
+  .cat-day{background:#fef3c7;color:#92400e;border-color:#fcd34d;}
+  .cat-swing{background:#ffedd5;color:#9a3412;border-color:#fdba74;}
+  .cat-night{background:#e0e7ff;color:#3730a3;border-color:#a5b4fc;}
+  .tag-inactive{background:#fee2e2;color:#b91c1c;border-color:#fca5a5;}
+  .ws tr.inactive td:not(.ent){color:#94a3b8;}
+  .tbl-note{color:#334155;font-size:6.8pt;margin-top:3mm;}
+}
+</style>
 </head>
 <body>
 <div class="container">
 
-    <!-- ── 헤더 카드 ── -->
-    <div class="header-card glass-card">
-        <div class="header-top">
-            <!-- 브랜드 -->
-            <div class="header-brand">
-                <div class="brand-icon">
-                    <!-- 풍력 터빈 SVG -->
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="12" y1="12" x2="12" y2="22"/>
-                        <path d="M12 12 C12 12 6 8 4 3 C7 4 10 8 12 12Z" fill="currentColor" stroke="none" opacity="0.9"/>
-                        <path d="M12 12 C12 12 18 8 20 3 C17 4 14 8 12 12Z" fill="currentColor" stroke="none" opacity="0.7"/>
-                        <path d="M12 12 C12 12 7 16 3 17 C5 14 9 13 12 12Z" fill="currentColor" stroke="none" opacity="0.8"/>
-                        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-                    </svg>
-                </div>
-                <div class="brand-text">
-                    <h1>CS Wind Global Time</h1>
-                    <p>Global Factory Time Converter</p>
-                </div>
-            </div>
-
-            <!-- DST 상태 뱃지 -->
-            <div class="dst-status-area">
-                <span class="dst-label-text">DST Auto</span>
-                <span id="dstBadgeUS" class="dst-badge inactive">🇺🇸 표준시</span>
-                <span id="dstBadgeEU" class="dst-badge inactive">🇪🇺 표준시</span>
-            </div>
+  <!-- 헤더 + 탭 -->
+  <div class="header-card glass-card">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="12" x2="12" y2="22"/>
+            <path d="M12 12 C12 12 6 8 4 3 C7 4 10 8 12 12Z" fill="currentColor" stroke="none" opacity="0.9"/>
+            <path d="M12 12 C12 12 18 8 20 3 C17 4 14 8 12 12Z" fill="currentColor" stroke="none" opacity="0.7"/>
+            <path d="M12 12 C12 12 7 16 3 17 C5 14 9 13 12 12Z" fill="currentColor" stroke="none" opacity="0.8"/>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+          </svg>
         </div>
-
-        <!-- 컨트롤 -->
-        <div class="controls">
-            <div class="control-group">
-                <label class="control-label">기준 지점</label>
-                <select id="baseLocation" class="control-input">
-                    <option value="CSHQ">🇰🇷 CSHQ — 한국</option>
-                    <option value="CSVN">🇻🇳 CSVN — 베트남</option>
-                    <option value="CSCN">🇨🇳 CSCN — 중국</option>
-                    <option value="CSTW">🇹🇼 CSTW — 대만</option>
-                    <option value="CSTR">🇹🇷 CSTR — 터키</option>
-                    <option value="CSPT">🇵🇹 CSPT — 포르투갈</option>
-                    <option value="CSAM">🇺🇸 CSAM — 미국</option>
-                    <option value="CSWO">🇩🇰 CSWO — 덴마크</option>
-                </select>
-            </div>
-            <div class="control-group">
-                <label class="control-label">날짜 선택</label>
-                <input type="date" id="selectedDate" class="control-input">
-            </div>
-            <div class="control-group">
-                <label class="control-label">시간 입력</label>
-                <input type="time" id="selectedTime" class="control-input">
-            </div>
+        <div class="brand-text">
+          <h1>CS Wind Global Time</h1>
+          <p data-i18n="subtitle"></p>
         </div>
+      </div>
+      <div class="dst-status-area">
+        <span class="dst-label-text" data-i18n="dstLabel"></span>
+        <span id="dstBadgeUS" class="dst-badge inactive"></span>
+        <span id="dstBadgeEU" class="dst-badge inactive"></span>
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn" data-tab="conv" data-i18n="tabConv"></button>
+      <button class="tab-btn" data-tab="table" data-i18n="tabTable"></button>
+    </div>
+  </div>
 
-        <!-- 인포 바 -->
-        <div id="infoBox" class="info-bar">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <span>현재 시각이 표시되고 있습니다. 날짜와 시간을 입력하면 시간 변환 모드로 전환됩니다.</span>
+  <!-- 탭 1 : 시간 변환 -->
+  <div id="panelConv" class="tab-panel">
+    <div class="controls-card glass-card">
+      <div class="controls">
+        <div class="control-group">
+          <label class="control-label" data-i18n="base"></label>
+          <select id="baseLocation" class="control-input"></select>
         </div>
+        <div class="control-group">
+          <label class="control-label" data-i18n="date"></label>
+          <input type="date" id="selectedDate" class="control-input">
+        </div>
+        <div class="control-group">
+          <label class="control-label" data-i18n="time"></label>
+          <input type="time" id="selectedTime" class="control-input">
+        </div>
+        <button id="resetBtn" class="btn" data-i18n="reset"></button>
+      </div>
+      <div class="info-bar">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span id="infoText"></span>
+      </div>
     </div>
 
-    <!-- ── 공장 카드 그리드 ── -->
     <div id="factoriesGrid" class="factories-grid"></div>
-
-    <!-- ── 타임라인 ── -->
-    <div class="timeline-container glass-card">
-        <div class="timeline-header">
-            <h2>Timeline Overview</h2>
-            <div class="timeline-header-line"></div>
-        </div>
-        <div class="timeline-wrapper">
-            <div id="timelineContent"></div>
-        </div>
+    <div class="tl-container glass-card">
+      <div class="section-header">
+        <h2 id="tlTitle"></h2>
+        <div class="section-header-line"></div>
+      </div>
+      <div class="tl-wrap" id="timelineWrap"></div>
     </div>
 
+    <div class="sched-container glass-card">
+      <div class="section-header">
+        <h2 data-i18n="chart"></h2>
+        <div class="section-header-line"></div>
+      </div>
+      <div class="sched-toolbar">
+        <div class="seg" id="modeSeg">
+          <button data-mode="base"></button>
+          <button data-mode="local"></button>
+        </div>
+        <div class="legend">
+          <span><i style="border:1.5px solid var(--accent-blue);background:rgba(99,179,237,0.12)"></i><span data-i18n="lgOffice"></span></span>
+          <span><i style="background:var(--accent-blue)"></i><span data-i18n="lgShift"></span></span>
+          <span><i style="background:repeating-linear-gradient(45deg,rgba(251,146,60,0.95) 0 3px,rgba(15,23,42,0.6) 3px 6px)"></i><span data-i18n="lgLunch"></span></span>
+          <span><i style="background:repeating-linear-gradient(90deg,rgba(253,224,71,0.95) 0 2px,rgba(15,23,42,0.55) 2px 4px)"></i><span data-i18n="lgRest"></span></span>
+          <span><i style="border:1.5px dashed #94a3b8"></i><span data-i18n="lgExt"></span></span>
+          <span><i style="background:var(--accent-blue);box-shadow:0 0 0 2px #fff"></i><span data-i18n="lgLive"></span></span>
+          <span><i style="width:3px;background:var(--accent-red)"></i><span data-i18n="lgNow"></span></span>
+        </div>
+      </div>
+      <div id="scheduleContent"></div>
+      <p class="g-foot"><span data-i18n="foot0"></span><br><span data-i18n="foot1"></span><br><span data-i18n="foot2"></span></p>
+    </div>
+  </div>
+
+  <!-- 탭 2 : 근무 기준표 -->
+  <div id="panelTable" class="tab-panel">
+    <div class="table-card glass-card">
+      <div class="section-header">
+        <h2 data-i18n="tblTitle"></h2>
+        <div class="section-header-line"></div>
+        <button id="printBtn" class="btn" data-i18n="printBtn"></button>
+      </div>
+      <div class="print-head" id="printHead"></div>
+      <div class="tbl-wrap"><table class="ws" id="wsTable"></table></div>
+      <p class="tbl-note"><span data-i18n="tblNote1"></span><br><span data-i18n="tblNote2"></span></p>
+    </div>
+  </div>
 </div>
 
 <div class="signature">Made by SJ Lee</div>
 
 <script>
-    // ── 공장 데이터 ──
-    const factories = [
-        { id:'cshq', name:'CSHQ', shortName:'KR', location:'한국',    timezone:'Asia/Seoul',           flag:'🇰🇷', hasDST:false, workStart:'09:00', workEnd:'18:00', color:'#63b3ed' },
-        { id:'csvn', name:'CSVN', shortName:'VN', location:'베트남',  timezone:'Asia/Ho_Chi_Minh',     flag:'🇻🇳', hasDST:false, workStart:'07:30', workEnd:'17:30', color:'#f87171' },
-        { id:'cscn', name:'CSCN', shortName:'CN', location:'중국',    timezone:'Asia/Shanghai',        flag:'🇨🇳', hasDST:false, workStart:'07:30', workEnd:'17:30', color:'#fbbf24' },
-        { id:'cstw', name:'CSTW', shortName:'TW', location:'대만',    timezone:'Asia/Taipei',          flag:'🇹🇼', hasDST:false, workStart:'08:00', workEnd:'17:00', color:'#34d399' },
-        { id:'cstr', name:'CSTR', shortName:'TR', location:'터키',    timezone:'Europe/Istanbul',      flag:'🇹🇷', hasDST:false, workStart:'07:30', workEnd:'17:30', color:'#fb923c' },
-        { id:'cspt', name:'CSPT', shortName:'PT', location:'포르투갈',timezone:'Europe/Lisbon',        flag:'🇵🇹', hasDST:true,  dstRegion:'EU', workStart:'07:30', workEnd:'17:30', color:'#a78bfa' },
-        { id:'csam', name:'CSAM', shortName:'US', location:'미국',    timezone:'America/Denver',       flag:'🇺🇸', hasDST:true,  dstRegion:'US', workStart:'07:30', workEnd:'16:30', color:'#818cf8' },
-        { id:'cswo', name:'CSWO', shortName:'DK', location:'덴마크',  timezone:'Europe/Copenhagen',    flag:'🇩🇰', hasDST:true,  dstRegion:'EU', workStart:'07:30', workEnd:'15:30', color:'#e879f9' }
-    ];
+// ════════════════════════════════════════════════════════════════
+// 법인 근무 데이터 — 근무표 변경 시 여기만 수정
+//   cat     : 'office' | 'day'(주간조) | 'swing'(오후조) | 'night'(야간조)
+//   crew    : 조 이름 (보조 표시)   groups : 조 개수
+//   days    : 운영 요일 (0=일 … 6=토)
+//             · 자정을 넘기는 조는 '시작하는 날' 기준
+//             · prevDay:true → 00시에 시작하지만 '전날' 근무에 포함 (예: 터키 C조)
+//   perWeek : 1인 주당 근무일수 (교대 순환은 [4,3] 처럼)
+//   lunch   : 점심(식사) [시작, 종료, (해당 공정)]
+//   rest    : 휴게       [시작, 종료]
+//   ext     : 계약상 근무시간 중 MH 미산정 구간
+//   procs   : 운영 공정 (BT·WT·IM만 표기)
+//   remarks : 비고 문구 키 (I18N 참고)
+//   inactive: true → 현재 미운영
+//   배열 순서 = 표·차트 표시 순서 (교대 순서 A→B→C)
+// ════════════════════════════════════════════════════════════════
+const MF = [1,2,3,4,5], MS = [1,2,3,4,5,6], ALL = [0,1,2,3,4,5,6];
+const BWI = ['BT','WT','IM'];
+const PT_OFFICE = { start:'08:00', end:'17:30', days:MF, lunch:[['12:00','13:00']] };
 
-    let selectedBase = 'CSHQ';
-    let selectedTime = '';
-    let selectedDate = '';
+const factories = [
+  { id:'cshq', name:'CSHQ', loc:'kr', tz:'Asia/Seoul', flag:'🇰🇷', color:'#63b3ed',
+    office:{ start:'09:00', end:'18:00', days:MF, lunch:[['12:30','13:30']] },
+    shifts:[] },
 
-    // ────────────────────────────────────────────────
-    // DST 자동 판별
-    // ────────────────────────────────────────────────
-    function getNthWeekday(year, month, nth, dow) {
-        if (nth > 0) {
-            const first = new Date(Date.UTC(year, month, 1));
-            let offset = dow - first.getUTCDay();
-            if (offset < 0) offset += 7;
-            return new Date(Date.UTC(year, month, 1 + offset + (nth - 1) * 7));
-        } else {
-            const last = new Date(Date.UTC(year, month + 1, 0));
-            let offset = last.getUTCDay() - dow;
-            if (offset < 0) offset += 7;
-            return new Date(Date.UTC(year, month, last.getUTCDate() - offset));
-        }
+  { id:'csvn', name:'CSVN', loc:'vn', tz:'Asia/Ho_Chi_Minh', flag:'🇻🇳', color:'#f87171',
+    office:{ start:'07:30', end:'17:00', days:MF, lunch:[['11:30','12:30']], ext:['17:00','18:00'], remarks:['r_vnOffice'] },
+    shifts:[
+      { cat:'day',   groups:1, start:'07:30', end:'18:00', days:MF, lunch:[['11:30','12:30']], procs:BWI, remarks:[['r_dayOnly',['IM']]] },
+      { cat:'night', groups:1, start:'19:30', end:'06:00', days:MF, lunch:[['23:30','00:30']], procs:['BT','WT'] }
+    ] },
+
+  { id:'cscn', name:'CSCN', loc:'cn', tz:'Asia/Shanghai', flag:'🇨🇳', color:'#fbbf24',
+    office:{ start:'08:00', end:'17:00', days:MF, lunch:[['12:15','13:15']] },
+    shifts:[
+      { cat:'day',   groups:1, start:'08:00', end:'17:00', days:MS, lunch:[['11:30','12:30']], procs:BWI, remarks:[['r_dayOnly',['IM']]] },
+      { cat:'night', groups:1, start:'20:00', end:'07:00', days:MS,
+        lunch:[['23:30','00:00']], rest:[['00:00','02:00'],['06:30','07:00']], procs:['BT','WT'] }
+    ] },
+
+  { id:'cstr', name:'CSTR', loc:'tr', tz:'Europe/Istanbul', flag:'🇹🇷', color:'#fb923c',
+    office:{ start:'08:00', end:'17:30', days:MF, lunch:[['12:00','12:30']] },
+    shifts:[
+      { cat:'day',   crew:'A', start:'08:00', end:'16:00', days:MS, lunch:[['12:00','12:30']], rest:[['10:00','10:10'],['14:30','14:40']],
+        procs:BWI, remarks:['r_trBreak'] },
+      { cat:'swing', crew:'B', start:'16:00', end:'00:00', days:MS, lunch:[['20:00','20:30']], rest:[['18:00','18:10'],['22:00','22:10']],
+        procs:BWI, remarks:['r_trBreak'] },
+      { cat:'night', crew:'C', start:'00:00', end:'08:00', days:MS, prevDay:true, lunch:[['04:00','04:30']], rest:[['02:00','02:10'],['06:00','06:10']],
+        procs:BWI, remarks:['r_trBreak','r_trWeek'] }
+    ] },
+
+  { id:'cspt_on', name:'CSPT', sub:'Onshore', loc:'pt', tz:'Europe/Lisbon', flag:'🇵🇹', color:'#a78bfa',
+    office:{ ...PT_OFFICE },
+    shifts:[
+      { cat:'night', crew:'A', start:'00:00', end:'07:00', days:MF, lunch:[['04:00','04:30']], procs:BWI, inactive:true, remarks:['r_ptWeek','r_ptA'] },
+      { cat:'day',   crew:'B', start:'07:00', end:'15:30', days:MF, lunch:[['11:00','11:30']], procs:BWI },
+      { cat:'swing', crew:'C', start:'15:30', end:'00:00', days:MF, lunch:[['20:00','20:30']], procs:BWI }
+    ] },
+
+  { id:'cspt_off', name:'CSPT', sub:'Offshore', loc:'pt', tz:'Europe/Lisbon', flag:'🇵🇹', color:'#2dd4bf',
+    office:{ ...PT_OFFICE },
+    shifts:[
+      { cat:'night', crew:'A', start:'00:00', end:'08:00', days:MF, lunch:[['04:00','04:30']], remarks:['r_ptWeek'] },
+      { cat:'day',   crew:'B', start:'08:00', end:'16:00', days:MF, lunch:[['11:00','11:30']] },
+      { cat:'swing', crew:'C', start:'16:00', end:'00:00', days:MF, lunch:[['20:00','20:30']] }
+    ] },
+
+  { id:'csam', name:'CSAM', loc:'us', tz:'America/Denver', flag:'🇺🇸', color:'#818cf8',
+    office:{ start:'07:30', end:'16:00', days:MF, lunch:[['12:00','12:30']] },
+    shifts:[
+      { cat:'day',   crew:'A·B', start:'06:00', end:'18:00', days:ALL, perWeek:[4,3],
+        lunch:[['12:00','12:30',['BT','WT']],['12:30','13:00',['IM']]],
+        rest:[['09:15','09:30'],['15:00','15:15']],
+        procs:BWI, remarks:[['r_amRot','A·B'],['r_dayOnly',['IM']]] },
+      { cat:'night', crew:'C·D', start:'18:00', end:'06:00', days:ALL, perWeek:[4,3],
+        lunch:[['00:00','00:30']],
+        rest:[['21:15','21:30'],['03:15','03:30']],
+        procs:['BT','WT'], remarks:[['r_amRot','C·D']] }
+    ] },
+
+  { id:'cswo', name:'CSWO', loc:'dk', tz:'Europe/Copenhagen', flag:'🇩🇰', color:'#e879f9',
+    office:{ start:'07:30', end:'15:30', days:MF, lunch:[['11:30','12:00']], remarks:['r_notInTable'] },
+    shifts:[] }
+];
+factories.forEach(f => { f.office.cat = 'office'; });
+// ════════════════════════════════════════════════════════════════
+// Timeline Overview — 각 법인 현지 시각을 한 줄 시간축에 표시
+//   · 위치는 현지 날짜+시각 기준 (예: 미국 수 23:38 은 목 00:00 왼쪽)
+//   · 써머타임 자동 반영, 겹치면 아래쪽으로 배치, 같은 시각 법인은 묶음
+// ════════════════════════════════════════════════════════════════
+const TL_TXT = {
+  ko:'Timeline Overview · 법인별 현지 시각',
+  en:'Timeline Overview · Local time by site',
+  tr:'Zaman Çizelgesi · Lokasyonlara göre yerel saat',
+  zh:'时间轴总览 · 各法人当地时间',
+  vi:'Tổng quan dòng thời gian · Giờ địa phương',
+  pt:'Linha do Tempo · Hora local por fábrica'
+};
+const TL_CODE = { kr:'KR', vn:'VN', cn:'CN', tr:'TR', pt:'PT', us:'US', dk:'DK' };
+
+function renderTimeline(ref) {
+  const wrap = $('timelineWrap'); if (!wrap) return;
+  $('tlTitle').textContent = TL_TXT[lang] || TL_TXT.en;
+  const refAbs = Math.floor(ref.getTime() / 60000);
+
+  // 현지 시각이 같은 법인은 하나로 묶음 (PT Onshore / Offshore)
+  const groups = [];
+  factories.forEach(f => {
+    const p = getParts(ref, f.tz), w = refAbs + p.offsetMin;
+    let g = groups.find(x => x.w === w);
+    if (!g) { g = { w, p, list: [] }; groups.push(g); }
+    g.list.push(f);
+  });
+  groups.sort((a, b) => a.w - b.w);
+
+  // 시간축 범위 (가장 이른 시각 −45분 ~ 가장 늦은 시각 +90분, 최소 12시간)
+  const t0 = Math.floor((groups[0].w - 45) / 60) * 60;
+  let t1 = Math.ceil((groups[groups.length - 1].w + 90) / 60) * 60;
+  if (t1 - t0 < 720) t1 = t0 + 720;
+  const span = t1 - t0, pos = w => ((w - t0) / span * 100).toFixed(3);
+  const width = wrap.clientWidth || 1000;
+  const hourPx = width / (span / 60);
+  const step = hourPx >= 38 ? 1 : hourPx >= 19 ? 2 : 3;
+
+  let h = '<div class="tl-axis"></div>';
+  for (let m = t0; m <= t1; m += 60) {
+    const hr = (((m / 60) % 24) + 24) % 24, major = hr % 6 === 0;
+    h += `<div class="tl-tick${major ? ' major' : ''}" style="left:${pos(m)}%"></div>`;
+    if (major || hr % step === 0)
+      h += `<div class="tl-tlabel${major ? ' major' : ''}" style="left:${pos(m)}%">${pad(hr)}:00</div>`;
+  }
+
+  // 표시 배치 — 위쪽 우선, 겹치면 아래쪽
+  const TH = 78 / width * 100;
+  let lastUp = -1e9, lastDn = -1e9;
+  groups.forEach(g => {
+    const x = +pos(g.w);
+    const gapUp = x - lastUp, gapDn = x - lastDn;
+    const up = gapUp >= TH ? true : gapDn >= TH ? false : gapUp >= gapDn;
+    if (up) lastUp = x; else lastDn = x;
+
+    const sel  = g.list.some(f => f.id === selectedBase);
+    const f0   = g.list.find(f => f.id === selectedBase) || g.list[0];
+    const c    = f0.color;
+    const code = [...new Set(g.list.map(f => TL_CODE[f.loc] || f.name))].join('/');
+    const hm   = `${pad(g.p.h)}:${pad(g.p.mi)}`;
+    const tip  = g.list.map(f => `${f.flag} ${fullName(f)} — ${t('loc_' + f.loc)}`).join('\n')
+               + `\n${hm} (${wdName(g.p.wd)} ${dateLabel(g.p)}) · ${formatOffset(g.p.offsetMin)}\n${t('clickSet')}`;
+
+    const cEl = `<span class="tl-code" style="color:${c};border-color:${c}80;background:${c}26">${code}</span>`;
+    const tEl = `<span class="tl-time" style="color:${c}">${hm}</span>`;
+    const wEl = `<span class="tl-wd">${wdName(g.p.wd)}</span>`;
+
+    h += `<div class="tl-pin${sel ? ' sel' : ''}" style="left:${x}%;background:${c};color:${c}"></div>`;
+    h += `<div class="tl-mk ${up ? 'up' : 'down'}${sel ? ' sel' : ''}" style="left:${x}%;color:${c}" title="${esc(tip)}" data-id="${f0.id}">`
+       + (up ? cEl + tEl + wEl : tEl + wEl + cEl) + `</div>`;
+  });
+
+  wrap.innerHTML = h;
+  wrap.querySelectorAll('.tl-mk').forEach(el => el.addEventListener('click', () => setBase(el.dataset.id)));
+}
+
+// 창 크기가 바뀌면 다시 배치
+let tlResizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(tlResizeTimer);
+  tlResizeTimer = setTimeout(() => renderTimeline(getRefInstant()), 150);
+});
+// ════════════════════════════════════════════════════════════════
+// 다국어
+// ════════════════════════════════════════════════════════════════
+const LANGS = {
+  ko:{ name:'한국어',     locale:'ko-KR' },
+  en:{ name:'English',    locale:'en-US' },
+  tr:{ name:'Türkçe',     locale:'tr-TR' },
+  zh:{ name:'中文(简体)', locale:'zh-CN' },
+  vi:{ name:'Tiếng Việt', locale:'vi-VN' },
+  pt:{ name:'Português',  locale:'pt-PT' }
+};
+
+const I18N = {
+  ko:{
+    docTitle:'씨에스윈드 글로벌 공장 시간대', subtitle:'글로벌 공장 시간 · 교대 변환기',
+    dstLabel:'써머타임 자동', dstStd:'표준시', dstSum:'써머타임',
+    base:'기준 지점', date:'날짜 선택', time:'시간 입력', reset:'⟲ 현재 시각',
+    infoNow:'현재 시각이 표시되고 있습니다. 시간을 입력하면 변환 모드로 전환됩니다.',
+    infoConv:'변환 모드: {base} 기준 {date} {time} 시점의 각 법인 시간입니다. 써머타임은 해당 시점 기준으로 자동 적용됩니다.',
+    tabConv:'시간 변환', tabTable:'근무 기준표',
+    office:'사무실', prod:'생산',
+    work:'● 근무 중', lunch:'◐ 점심', rest:'◑ 휴게', off:'○ 근무 외', run:'● 가동 중', idle:'○ 비가동',
+    chart:'Shift Overview · 법인별 근무 시간표', modeBase:'{base} 시간 기준', modeLocal:'현지 시간',
+    lgOffice:'사무실', lgShift:'생산 교대', lgLunch:'점심(식사)', lgRest:'휴게', lgExt:'계약 근무(MH 미산정)', lgLive:'지금 근무 중', lgNow:'기준 시각',
+    scaleBase:'{base} 시간', scaleLocal:'각 법인 현지 시간',
+    closed:'현지 {wd}요일 · 휴무', prodOnly:'현지 {wd}요일 · 생산만 가동', vs:'{base} 대비', inactive:'현재 미운영',
+    day:'주간조', swing:'오후조', night:'야간조', crew:'{x}조', groups:'{n}개 조', nDays:'{n}일',
+    everyday:'매일', lunchAt:'{x} 점심', nextDay:'익일 새벽',
+    foot0:'※ 그 날짜에 실제로 운영되는 근무만 막대로 표시합니다 (휴무일·미운영 조는 표시하지 않음). 선택한 시점에 근무 중인 사람이 없는 법인은 흐리게 표시되며, 지금 근무 중인 조는 흰 테두리로 강조됩니다.',
+    foot1:'※ 자정을 넘기는 야간조는 시작한 날의 근무로 봅니다 (예: 금요일 야간조는 토요일 새벽까지 가동). 터키 C조(00–08)는 전날 근무(주 시작 월 08:00), 포르투갈 A조는 당일 근무(주 시작 월 00:00)로 계산합니다. 막대에 마우스를 올리면 점심·휴게시간과 기준 지점 시간을 볼 수 있습니다.',
+    foot2:'※ 괄호 안은 점심·휴게를 모두 뺀 실근무 시간입니다. 공휴일은 반영되어 있지 않습니다.',
+    clickSet:'클릭하면 기준 지점으로 설정됩니다', local:'현지',
+    tblTitle:'법인별 근무 기준표', printBtn:'🖨 PDF / A4 인쇄', printedOn:'출력일',
+    th_entity:'법인', th_cat:'구분', th_hours:'근무시간', th_days:'운영 요일', th_crew:'조 구성',
+    th_lunch:'점심(식사)', th_rest:'휴게', th_daily:'1일 (실근무)', th_weekly:'주간 (실근무)', th_remark:'공정 · 비고',
+    tblNote1:'( ) : 실근무 시간 — 점심·휴게시간 제외 (Excluding break time). 주간 근무시간은 1인 기준이며, 입력된 시각으로 자동 계산됩니다.',
+    tblNote2:'야간조 근무일 기준은 시간표 각주와 같습니다. 공정은 BT·WT·IM만 표기하며, Onshore/Offshore는 원어로 표기합니다.',
+    r_notInTable:'상세 근무표 미기재 — 기존 설정값',
+    r_vnOffice:'계약 근무 07:30–18:00 (주 52.5h / 실 47.5h). 17:00–18:00(일 1h, 주 5h)은 연장수당 없이 포함된 시간이며, 대부분 17:00 퇴근 · MH는 07:30–17:00 기준 산정',
+    r_dayOnly:'{x}: 주간만 운영',
+    r_trBreak:'식사 30분 무급 · 휴게 10분×2 유급',
+    r_trWeek:'교대 순서 A→B→C · 월 08:00 시작. C조(00–08)는 전날 근무에 포함 (화~일 새벽)',
+    r_ptWeek:'교대 순서 A→B→C · 월 00:00 시작 (금 24:00 종료)',
+    r_ptA:'A조(00–07) 현재 미운영',
+    r_amRot:'{x}조가 주 4일 / 3일을 격주로 번갈아 근무',
+    loc_kr:'한국', loc_vn:'베트남', loc_cn:'중국', loc_tr:'터키', loc_pt:'포르투갈', loc_us:'미국', loc_dk:'덴마크'
+  },
+  en:{
+    docTitle:'CS Wind Global Factory Time', subtitle:'Global Factory Time & Shift Converter',
+    dstLabel:'DST Auto', dstStd:'Standard', dstSum:'Summer Time',
+    base:'Base location', date:'Date', time:'Time', reset:'⟲ Now',
+    infoNow:'Showing the current time. Enter a time to switch to conversion mode.',
+    infoConv:'Conversion mode: local time at each site for {date} {time} ({base} time). Daylight saving time is applied automatically for that moment.',
+    tabConv:'Time Converter', tabTable:'Work Schedule Table',
+    office:'Office', prod:'Production',
+    work:'● Working', lunch:'◐ Lunch', rest:'◑ Break', off:'○ Off duty', run:'● Running', idle:'○ Idle',
+    chart:'Shift Overview', modeBase:'{base} time', modeLocal:'Local time',
+    lgOffice:'Office', lgShift:'Production shift', lgLunch:'Lunch / Meal', lgRest:'Break', lgExt:'Contracted (not in MH)', lgLive:'Working now', lgNow:'Reference time',
+    scaleBase:'{base} time', scaleLocal:'Local time (each site)',
+    closed:'Local {wd} · Closed', prodOnly:'Local {wd} · Production only', vs:'vs {base}', inactive:'Not operating',
+    day:'Day shift', swing:'Evening shift', night:'Night shift', crew:'Crew {x}', groups:'{n} crew', nDays:'{n} days',
+    everyday:'Daily', lunchAt:'{x} lunch', nextDay:'early next day',
+    foot0:'※ Bars show only shifts that actually run on that date (no bars for days off or non-operating crews). Sites with nobody working at the selected moment are dimmed; crews working now are outlined in white.',
+    foot1:'※ Night shifts crossing midnight belong to the day they start (e.g. the Friday night shift runs until Saturday morning). Türkiye Crew C (00–08) counts for the previous day (week starts Mon 08:00); Portugal Crew A counts for the same day (week starts Mon 00:00). Hover over a bar to see lunch/break times and base-location time.',
+    foot2:'※ Hours in brackets are actual working hours excluding lunch and breaks. Public holidays are not reflected.',
+    clickSet:'Click to set as base location', local:'Local',
+    tblTitle:'Working Shift Schedule by Entity', printBtn:'🖨 PDF / A4 Print', printedOn:'Printed',
+    th_entity:'Entity', th_cat:'Category', th_hours:'Hours', th_days:'Days', th_crew:'Crews',
+    th_lunch:'Lunch / Meal', th_rest:'Breaks', th_daily:'Per day (actual)', th_weekly:'Per week (actual)', th_remark:'Processes · Remarks',
+    tblNote1:'( ) : Actual working time — excluding break time (lunch and breaks). Weekly hours are per person and calculated automatically from the times entered.',
+    tblNote2:'Night shift day assignment follows the same rule as the chart. Only BT·WT·IM processes are shown; Onshore/Offshore are kept as is.',
+    r_notInTable:'Not in the detailed schedule — default values',
+    r_vnOffice:'Contracted hours 07:30–18:00 (52.5h / 47.5h actual per week). 17:00–18:00 (1h/day, 5h/week) is included without overtime pay; most staff leave at 17:00 and MH is planned on 07:30–17:00.',
+    r_dayOnly:'{x}: day shift only',
+    r_trBreak:'Meal 30 min unpaid · 2×10 min breaks paid',
+    r_trWeek:'Shift order A→B→C, starting Mon 08:00. Crew C (00–08) belongs to the previous day (Tue–Sun early hours)',
+    r_ptWeek:'Shift order A→B→C, starting Mon 00:00 (ends Fri 24:00)',
+    r_ptA:'Crew A (00–07) currently not operating',
+    r_amRot:'Crews {x} alternate 4-day and 3-day weeks',
+    loc_kr:'Korea', loc_vn:'Vietnam', loc_cn:'China', loc_tr:'Türkiye', loc_pt:'Portugal', loc_us:'USA', loc_dk:'Denmark'
+  },
+  tr:{
+    docTitle:'CS Wind Küresel Fabrika Saatleri', subtitle:'Küresel Fabrika Saat ve Vardiya Dönüştürücü',
+    dstLabel:'Yaz Saati Oto', dstStd:'Standart Saat', dstSum:'Yaz Saati',
+    base:'Referans lokasyon', date:'Tarih', time:'Saat', reset:'⟲ Şimdi',
+    infoNow:'Şu anki saat gösteriliyor. Dönüştürme moduna geçmek için bir saat girin.',
+    infoConv:'Dönüştürme modu: {base} saatiyle {date} {time} anında her lokasyonun yerel saati. Yaz saati o an için otomatik uygulanır.',
+    tabConv:'Saat Dönüştürücü', tabTable:'Çalışma Çizelgesi',
+    office:'Ofis', prod:'Üretim',
+    work:'● Mesaide', lunch:'◐ Yemek molası', rest:'◑ Mola', off:'○ Mesai dışı', run:'● Çalışıyor', idle:'○ Çalışmıyor',
+    chart:'Vardiya Genel Görünümü', modeBase:'{base} saati', modeLocal:'Yerel saat',
+    lgOffice:'Ofis', lgShift:'Üretim vardiyası', lgLunch:'Öğle / Yemek', lgRest:'Mola', lgExt:'Sözleşmeli (MH dışı)', lgLive:'Şu an çalışıyor', lgNow:'Referans saat',
+    scaleBase:'{base} saati', scaleLocal:'Her lokasyonun yerel saati',
+    closed:'Yerel {wd} · Kapalı', prodOnly:'Yerel {wd} · Sadece üretim', vs:'{base} ile fark', inactive:'Faaliyette değil',
+    day:'Gündüz vardiyası', swing:'Akşam vardiyası', night:'Gece vardiyası', crew:'{x} Ekibi', groups:'{n} ekip', nDays:'{n} gün',
+    everyday:'Her gün', lunchAt:'{x} öğle arası', nextDay:'ertesi gün sabaha karşı',
+    foot0:'※ Çubuklar yalnızca o tarihte gerçekten yapılan vardiyaları gösterir (izin günleri ve faaliyette olmayan ekipler gösterilmez). Seçilen anda kimsenin çalışmadığı lokasyonlar soluk gösterilir; şu an çalışan ekipler beyaz çerçeveyle vurgulanır.',
+    foot1:'※ Gece yarısını geçen vardiyalar başladıkları güne sayılır (ör. Cuma gece vardiyası Cumartesi sabahına kadar sürer). Türkiye C ekibi (00–08) önceki güne sayılır (hafta Pazartesi 08:00\'de başlar); Portekiz A ekibi aynı güne sayılır (hafta Pazartesi 00:00\'da başlar). Yemek/mola saatlerini ve referans lokasyon saatini görmek için çubuğun üzerine gelin.',
+    foot2:'※ Parantez içindeki süreler yemek ve molalar hariç fiili çalışma süresidir. Resmî tatiller dikkate alınmamıştır.',
+    clickSet:'Referans lokasyon yapmak için tıklayın', local:'Yerel',
+    tblTitle:'Lokasyon Bazında Vardiya Çizelgesi', printBtn:'🖨 PDF / A4 Yazdır', printedOn:'Yazdırma tarihi',
+    th_entity:'Lokasyon', th_cat:'Kategori', th_hours:'Çalışma saati', th_days:'Çalışma günleri', th_crew:'Ekip',
+    th_lunch:'Öğle / Yemek', th_rest:'Mola', th_daily:'Günlük (fiili)', th_weekly:'Haftalık (fiili)', th_remark:'Proses · Notlar',
+    tblNote1:'( ) : Fiili çalışma süresi — molalar hariç (Excluding break time). Haftalık süreler kişi başınadır ve girilen saatlerden otomatik hesaplanır.',
+    tblNote2:'Gece vardiyalarının gün ataması çizelgedeki kuralla aynıdır. Sadece BT·WT·IM prosesleri gösterilir; Onshore/Offshore orijinal haliyle yazılmıştır.',
+    r_notInTable:'Detaylı çizelgede yok — varsayılan değerler',
+    r_vnOffice:'Sözleşmeli çalışma 07:30–18:00 (haftalık 52.5h / fiili 47.5h). 17:00–18:00 (günde 1 sa, haftada 5 sa) fazla mesai ücreti olmadan dahildir; çoğu çalışan 17:00\'de çıkar, MH 07:30–17:00 esas alınarak hesaplanır.',
+    r_dayOnly:'{x}: sadece gündüz vardiyası',
+    r_trBreak:'Yemek 30 dk ücretsiz · 2×10 dk mola ücretli',
+    r_trWeek:'Vardiya sırası A→B→C, Pazartesi 08:00 başlar. C ekibi (00–08) önceki güne sayılır (Salı–Pazar sabaha karşı)',
+    r_ptWeek:'Vardiya sırası A→B→C, Pazartesi 00:00 başlar (Cuma 24:00 biter)',
+    r_ptA:'A Ekibi (00–07) şu anda çalışmıyor',
+    r_amRot:'{x} ekipleri dönüşümlü olarak haftada 4 / 3 gün çalışır',
+    loc_kr:'Kore', loc_vn:'Vietnam', loc_cn:'Çin', loc_tr:'Türkiye', loc_pt:'Portekiz', loc_us:'ABD', loc_dk:'Danimarka'
+  },
+  zh:{
+    docTitle:'CS Wind 全球工厂时间', subtitle:'全球工厂时间与班次换算',
+    dstLabel:'夏令时自动', dstStd:'标准时间', dstSum:'夏令时',
+    base:'基准地点', date:'日期', time:'时间', reset:'⟲ 当前时间',
+    infoNow:'正在显示当前时间。输入时间后切换为换算模式。',
+    infoConv:'换算模式：以{base}时间 {date} {time} 为基准的各法人当地时间。夏令时按该时刻自动适用。',
+    tabConv:'时间换算', tabTable:'工作时间表',
+    office:'办公室', prod:'生产',
+    work:'● 工作中', lunch:'◐ 用餐', rest:'◑ 休息', off:'○ 非工作时间', run:'● 生产中', idle:'○ 停产',
+    chart:'班次总览', modeBase:'{base}时间', modeLocal:'当地时间',
+    lgOffice:'办公室', lgShift:'生产班次', lgLunch:'午餐/用餐', lgRest:'休息', lgExt:'合同工时（不计MH）', lgLive:'当前在岗', lgNow:'基准时刻',
+    scaleBase:'{base}时间', scaleLocal:'各法人当地时间',
+    closed:'当地{wd} · 休息日', prodOnly:'当地{wd} · 仅生产', vs:'相对{base}', inactive:'未运行',
+    day:'白班', swing:'中班', night:'夜班', crew:'{x}组', groups:'{n}个组', nDays:'{n}天',
+    everyday:'每天', lunchAt:'{x}午餐', nextDay:'次日凌晨',
+    foot0:'※ 条形仅显示该日期实际运行的班次（休息日及未运行的班组不显示）。所选时刻无人在岗的法人会变暗显示，当前在岗的班组以白框突出显示。',
+    foot1:'※ 跨午夜的夜班按开始当天计算（例：周五夜班持续到周六早上）。土耳其C组（00–08）计入前一天（每周周一08:00开始）；葡萄牙A组计入当天（每周周一00:00开始）。将鼠标悬停在条形上可查看用餐/休息时间和基准地点时间。',
+    foot2:'※ 括号内为扣除用餐及休息时间后的实际工作时间。未反映法定节假日。',
+    clickSet:'点击设为基准地点', local:'当地',
+    tblTitle:'各法人班次时间表', printBtn:'🖨 PDF / A4 打印', printedOn:'打印日期',
+    th_entity:'法人', th_cat:'类别', th_hours:'工作时间', th_days:'工作日', th_crew:'班组',
+    th_lunch:'午餐/用餐', th_rest:'休息', th_daily:'每日（实际）', th_weekly:'每周（实际）', th_remark:'工序 · 备注',
+    tblNote1:'( )：实际工作时间——不含用餐及休息时间（Excluding break time）。每周工时按每人计算，由输入的时间自动算出。',
+    tblNote2:'夜班归属日规则与班次总览相同。工序仅标注BT·WT·IM；Onshore/Offshore保留原文。',
+    r_notInTable:'详细表中未列出——默认值',
+    r_vnOffice:'合同工作时间 07:30–18:00（每周52.5h / 实际47.5h）。17:00–18:00（每天1h，每周5h）已包含在内，不另付加班费；大部分员工17:00下班，MH按07:30–17:00计算。',
+    r_dayOnly:'{x}：仅白班',
+    r_trBreak:'用餐30分钟（无薪）· 休息10分钟×2（带薪）',
+    r_trWeek:'班次顺序 A→B→C，周一08:00开始。C组（00–08）计入前一天（周二至周日凌晨）',
+    r_ptWeek:'班次顺序 A→B→C，周一00:00开始（周五24:00结束）',
+    r_ptA:'A组（00–07）目前未运行',
+    r_amRot:'{x}组隔周交替每周工作4天 / 3天',
+    loc_kr:'韩国', loc_vn:'越南', loc_cn:'中国', loc_tr:'土耳其', loc_pt:'葡萄牙', loc_us:'美国', loc_dk:'丹麦'
+  },
+  vi:{
+    docTitle:'CS Wind - Giờ nhà máy toàn cầu', subtitle:'Chuyển đổi giờ & ca làm việc nhà máy toàn cầu',
+    dstLabel:'Giờ mùa hè tự động', dstStd:'Giờ chuẩn', dstSum:'Giờ mùa hè',
+    base:'Địa điểm gốc', date:'Ngày', time:'Giờ', reset:'⟲ Hiện tại',
+    infoNow:'Đang hiển thị giờ hiện tại. Nhập giờ để chuyển sang chế độ quy đổi.',
+    infoConv:'Chế độ quy đổi: giờ địa phương của từng pháp nhân tại {date} {time} (giờ {base}). Giờ mùa hè được áp dụng tự động theo thời điểm đó.',
+    tabConv:'Chuyển đổi giờ', tabTable:'Bảng giờ làm việc',
+    office:'Văn phòng', prod:'Sản xuất',
+    work:'● Đang làm việc', lunch:'◐ Ăn trưa', rest:'◑ Nghỉ', off:'○ Ngoài giờ', run:'● Đang vận hành', idle:'○ Không vận hành',
+    chart:'Tổng quan ca làm việc', modeBase:'Giờ {base}', modeLocal:'Giờ địa phương',
+    lgOffice:'Văn phòng', lgShift:'Ca sản xuất', lgLunch:'Ăn trưa / Ăn ca', lgRest:'Nghỉ giải lao', lgExt:'Theo HĐ (không tính MH)', lgLive:'Đang làm việc', lgNow:'Thời điểm gốc',
+    scaleBase:'Giờ {base}', scaleLocal:'Giờ địa phương từng nơi',
+    closed:'{wd} địa phương · Nghỉ', prodOnly:'{wd} địa phương · Chỉ sản xuất', vs:'so với {base}', inactive:'Không vận hành',
+    day:'Ca ngày', swing:'Ca chiều', night:'Ca đêm', crew:'Tổ {x}', groups:'{n} tổ', nDays:'{n} ngày',
+    everyday:'Hằng ngày', lunchAt:'{x} ăn trưa', nextDay:'rạng sáng hôm sau',
+    foot0:'※ Thanh chỉ hiển thị các ca thực sự vận hành vào ngày đó (không hiển thị ngày nghỉ và tổ không vận hành). Pháp nhân không có ai làm việc tại thời điểm đã chọn sẽ được làm mờ; tổ đang làm việc được viền trắng.',
+    foot1:'※ Ca đêm qua nửa đêm được tính theo ngày bắt đầu (ví dụ: ca đêm thứ Sáu kéo dài đến sáng thứ Bảy). Tổ C Thổ Nhĩ Kỳ (00–08) tính cho ngày hôm trước (tuần bắt đầu 08:00 thứ Hai); Tổ A Bồ Đào Nha tính cho cùng ngày (tuần bắt đầu 00:00 thứ Hai). Di chuột lên thanh để xem giờ ăn/nghỉ và giờ tại địa điểm gốc.',
+    foot2:'※ Số giờ trong ngoặc là giờ làm việc thực tế đã trừ giờ ăn và nghỉ. Chưa tính ngày lễ.',
+    clickSet:'Nhấp để đặt làm địa điểm gốc', local:'Địa phương',
+    tblTitle:'Bảng ca làm việc theo pháp nhân', printBtn:'🖨 In PDF / A4', printedOn:'Ngày in',
+    th_entity:'Pháp nhân', th_cat:'Phân loại', th_hours:'Giờ làm', th_days:'Ngày làm', th_crew:'Tổ',
+    th_lunch:'Ăn trưa / Ăn ca', th_rest:'Nghỉ giải lao', th_daily:'Mỗi ngày (thực tế)', th_weekly:'Mỗi tuần (thực tế)', th_remark:'Công đoạn · Ghi chú',
+    tblNote1:'( ) : Giờ làm thực tế — không gồm giờ ăn và nghỉ (Excluding break time). Giờ mỗi tuần tính cho một người, tự động tính từ giờ đã nhập.',
+    tblNote2:'Quy tắc tính ngày cho ca đêm giống như biểu đồ. Chỉ hiển thị công đoạn BT·WT·IM; Onshore/Offshore giữ nguyên.',
+    r_notInTable:'Không có trong bảng chi tiết — giá trị mặc định',
+    r_vnOffice:'Giờ làm theo hợp đồng 07:30–18:00 (52.5h / thực tế 47.5h mỗi tuần). 17:00–18:00 (1h/ngày, 5h/tuần) đã bao gồm, không tính tiền làm thêm; phần lớn nhân viên về lúc 17:00 và MH được tính theo 07:30–17:00.',
+    r_dayOnly:'{x}: chỉ ca ngày',
+    r_trBreak:'Ăn ca 30 phút không lương · nghỉ 10 phút×2 có lương',
+    r_trWeek:'Thứ tự ca A→B→C, bắt đầu 08:00 thứ Hai. Tổ C (00–08) tính cho ngày hôm trước (rạng sáng thứ Ba–Chủ nhật)',
+    r_ptWeek:'Thứ tự ca A→B→C, bắt đầu 00:00 thứ Hai (kết thúc 24:00 thứ Sáu)',
+    r_ptA:'Tổ A (00–07) hiện không vận hành',
+    r_amRot:'Tổ {x} luân phiên tuần làm 4 ngày / 3 ngày',
+    loc_kr:'Hàn Quốc', loc_vn:'Việt Nam', loc_cn:'Trung Quốc', loc_tr:'Thổ Nhĩ Kỳ', loc_pt:'Bồ Đào Nha', loc_us:'Hoa Kỳ', loc_dk:'Đan Mạch'
+  },
+  pt:{
+    docTitle:'CS Wind - Horário Global das Fábricas', subtitle:'Conversor Global de Horários e Turnos',
+    dstLabel:'Hora de verão auto', dstStd:'Hora normal', dstSum:'Hora de verão',
+    base:'Local de referência', date:'Data', time:'Hora', reset:'⟲ Agora',
+    infoNow:'A mostrar a hora atual. Introduza uma hora para mudar para o modo de conversão.',
+    infoConv:'Modo de conversão: hora local de cada fábrica em {date} {time} (hora de {base}). A hora de verão é aplicada automaticamente para esse momento.',
+    tabConv:'Conversor de Horas', tabTable:'Tabela de Horários',
+    office:'Escritório', prod:'Produção',
+    work:'● Em serviço', lunch:'◐ Almoço', rest:'◑ Pausa', off:'○ Fora de horas', run:'● Em laboração', idle:'○ Parado',
+    chart:'Visão Geral dos Turnos', modeBase:'Hora de {base}', modeLocal:'Hora local',
+    lgOffice:'Escritório', lgShift:'Turno de produção', lgLunch:'Almoço / Refeição', lgRest:'Pausa', lgExt:'Contratual (fora das MH)', lgLive:'Em serviço agora', lgNow:'Hora de referência',
+    scaleBase:'Hora de {base}', scaleLocal:'Hora local de cada fábrica',
+    closed:'{wd} local · Encerrado', prodOnly:'{wd} local · Só produção', vs:'vs {base}', inactive:'Sem operação',
+    day:'Turno de dia', swing:'Turno da tarde', night:'Turno da noite', crew:'Equipa {x}', groups:'{n} equipa(s)', nDays:'{n} dias',
+    everyday:'Todos os dias', lunchAt:'{x} almoço', nextDay:'madrugada seguinte',
+    foot0:'※ As barras mostram apenas os turnos que funcionam efetivamente nessa data (sem barras para dias de folga ou equipas sem operação). As fábricas sem ninguém em serviço no momento selecionado ficam esbatidas; as equipas em serviço agora têm contorno branco.',
+    foot1:'※ Os turnos noturnos que passam a meia-noite contam para o dia em que começam (ex.: o turno de sexta à noite vai até sábado de manhã). A Equipa C da Turquia (00–08) conta para o dia anterior (semana começa segunda 08:00); a Equipa A de Portugal conta para o próprio dia (semana começa segunda 00:00). Passe o rato sobre uma barra para ver almoço/pausas e a hora do local de referência.',
+    foot2:'※ As horas entre parênteses são horas efetivas, sem almoço nem pausas. Os feriados não estão incluídos.',
+    clickSet:'Clique para definir como local de referência', local:'Local',
+    tblTitle:'Horário de Turnos por Entidade', printBtn:'🖨 PDF / Imprimir A4', printedOn:'Impresso em',
+    th_entity:'Entidade', th_cat:'Categoria', th_hours:'Horário', th_days:'Dias', th_crew:'Equipas',
+    th_lunch:'Almoço / Refeição', th_rest:'Pausas', th_daily:'Por dia (efetivo)', th_weekly:'Por semana (efetivo)', th_remark:'Processos · Observações',
+    tblNote1:'( ) : Tempo de trabalho efetivo — sem almoço nem pausas (Excluding break time). As horas semanais são por pessoa e calculadas automaticamente a partir dos horários introduzidos.',
+    tblNote2:'A atribuição do dia dos turnos noturnos segue a mesma regra do gráfico. Só são indicados os processos BT·WT·IM; Onshore/Offshore mantêm-se no original.',
+    r_notInTable:'Não consta na tabela detalhada — valores predefinidos',
+    r_vnOffice:'Horário contratual 07:30–18:00 (52.5h / 47.5h efetivas por semana). 17:00–18:00 (1h/dia, 5h/semana) está incluído sem pagamento de horas extra; a maioria sai às 17:00 e as MH são calculadas com base em 07:30–17:00.',
+    r_dayOnly:'{x}: só turno de dia',
+    r_trBreak:'Refeição 30 min não paga · 2×10 min de pausa pagos',
+    r_trWeek:'Ordem dos turnos A→B→C, início segunda 08:00. A Equipa C (00–08) conta para o dia anterior (madrugadas de terça a domingo)',
+    r_ptWeek:'Ordem dos turnos A→B→C, início segunda 00:00 (termina sexta 24:00)',
+    r_ptA:'Equipa A (00–07) atualmente sem operação',
+    r_amRot:'Equipas {x} alternam semanas de 4 e 3 dias',
+    loc_kr:'Coreia', loc_vn:'Vietname', loc_cn:'China', loc_tr:'Turquia', loc_pt:'Portugal', loc_us:'EUA', loc_dk:'Dinamarca'
+  }
+};
+
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, v); } catch(e){} }
+};
+function detectLang() {
+  const s = store.get('cswind_lang'); if (s && I18N[s]) return s;
+  const n = (navigator.language || 'ko').slice(0, 2).toLowerCase();
+  return I18N[n] ? n : 'ko';
+}
+let lang = detectLang();
+let tab  = store.get('cswind_tab') === 'table' ? 'table' : 'conv';
+const locale = () => LANGS[lang].locale;
+function t(key, vars) {
+  let s = (I18N[lang] && I18N[lang][key]) ?? I18N.en[key] ?? key;
+  if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+  return s;
+}
+
+// ════════════════════════════════════════════════════════════════
+// 유틸
+// ════════════════════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const dur = (a, b) => { const x = toMin(a); let y = toMin(b); if (y <= x) y += 1440; return y - x; };
+const offIn = (it, hhmm) => (toMin(hhmm) - toMin(it.start) + 1440) % 1440;   // 근무 시작으로부터 경과 분
+const fmtMin = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+const pct = m => (m / 1440 * 100).toFixed(3) + '%';
+const fmtH = m => `${+(m / 60).toFixed(2)}h`;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const fullName = f => f.sub ? `${f.name} ${f.sub}` : f.name;
+
+let selectedBase = 'cshq', selectedDate = '', selectedTime = '';
+let dateTouched = false, chartMode = 'base';
+const baseFactory = () => factories.find(f => f.id === selectedBase);
+
+function wdName(wd) {
+  return new Intl.DateTimeFormat(locale(), { weekday:'short', timeZone:'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + wd)));
+}
+function dateLabel(p) {
+  return new Intl.DateTimeFormat(locale(), { month:'short', day:'numeric', timeZone:'UTC' }).format(new Date(Date.UTC(p.y, p.mo - 1, p.d)));
+}
+function daysLabel(days) {
+  if (days.length >= 7) return t('everyday');
+  const d = [...days].sort((a, b) => a - b);
+  return d.length === 1 ? wdName(d[0]) : `${wdName(d[0])}–${wdName(d[d.length - 1])}`;
+}
+const daysText = it => daysLabel(it.days) + (it.prevDay ? ` (${t('nextDay')})` : '');
+const effDays = it => it.prevDay ? it.days.map(d => (d + 1) % 7) : it.days;
+const shiftLabel = s => t(s.cat) + (s.crew ? ' · ' + t('crew', { x: s.crew }) : '');
+const rmkText = r => Array.isArray(r)
+  ? t(r[0], { x: Array.isArray(r[1]) ? r[1].join('·') : r[1] })
+  : t(r);
+
+// ── 시간대 계산 (브라우저 타임존 DB → 써머타임 자동) ──
+const FMT_CACHE = {};
+function fmtFor(tz) {
+  return FMT_CACHE[tz] || (FMT_CACHE[tz] = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz, hourCycle: 'h23',
+    year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'
+  }));
+}
+function getParts(date, tz) {
+  const p = Object.fromEntries(fmtFor(tz).formatToParts(date).map(x => [x.type, x.value]));
+  const y = +p.year, mo = +p.month, d = +p.day, h = (+p.hour) % 24, mi = +p.minute, s = +p.second;
+  return {
+    y, mo, d, h, mi,
+    wd: new Date(Date.UTC(y, mo - 1, d)).getUTCDay(),
+    minutes: h * 60 + mi,
+    offsetMin: Math.round((Date.UTC(y, mo - 1, d, h, mi, s) - date.getTime()) / 60000)
+  };
+}
+function zonedToInstant(dateStr, timeStr, tz) {
+  const [y, mo, d] = dateStr.split('-').map(Number);
+  const [h, mi] = timeStr.split(':').map(Number);
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  const off1 = getParts(new Date(guess), tz).offsetMin;
+  const off2 = getParts(new Date(guess - off1 * 60000), tz).offsetMin;
+  return new Date(guess - off2 * 60000);
+}
+const ymd = p => `${p.y}-${pad(p.mo)}-${pad(p.d)}`;
+function todayIn(tz) { return ymd(getParts(new Date(), tz)); }
+const dayStartAbs = (p, tz) => zonedToInstant(ymd(p), '00:00', tz).getTime() / 60000;   // 현지 자정 (절대 분)
+function isDSTAt(date, tz) {
+  const y = date.getUTCFullYear();
+  const jan = getParts(new Date(Date.UTC(y, 0, 1)), tz).offsetMin;
+  const jul = getParts(new Date(Date.UTC(y, 6, 1)), tz).offsetMin;
+  return jan !== jul && getParts(date, tz).offsetMin === Math.max(jan, jul);
+}
+function formatOffset(min) {
+  const sign = min >= 0 ? '+' : '-', a = Math.abs(min);
+  return `UTC${sign}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+}
+
+// ════════════════════════════════════════════════════════════════
+// 근무 계산 / 판정
+// ════════════════════════════════════════════════════════════════
+const inWindow = (tm, s, e) => s < e ? (tm >= s && tm < e) : (tm >= s || tm < e);
+
+// 현지 시각 p 가 해당 근무에 속하는지
+//  · 자정을 넘기는 조: 시작한 날 기준
+//  · prevDay 조: 00시 시작이지만 '전날' 근무일 기준 (터키 C조)
+function inSpan(p, it) {
+  const s = toMin(it.start), e = toMin(it.end), tm = p.minutes;
+  const ok = wd => it.days.includes(it.prevDay ? (wd + 6) % 7 : wd);
+  if (s < e)   return ok(p.wd) && tm >= s && tm < e;
+  if (tm >= s) return ok(p.wd);
+  if (tm < e)  return ok((p.wd + 6) % 7);
+  return false;
+}
+
+// 현재 상태: null | {st:'work'|'lunch'|'rest', note?}
+function spanStatus(p, it) {
+  if (it.inactive || !inSpan(p, it)) return null;
+  const inW = x => inWindow(p.minutes, toMin(x[0]), toMin(x[1]));
+  if ((it.rest || []).some(inW)) return { st:'rest' };
+  const L = (it.lunch || []).filter(inW);
+  if (L.some(x => !x[2])) return { st:'lunch' };
+  if (L.length) return { st:'work', note: t('lunchAt', { x: [...new Set(L.flatMap(x => x[2]))].join('·') }) };
+  return { st:'work' };
+}
+
+// 실제 근무 발생 구간 (절대 분) — 화면에 걸칠 수 있는 날짜 범위만 계산
+function occurrences(f, it, p) {
+  if (it.inactive) return [];
+  const out = [], len = dur(it.start, it.end);
+  for (let k = -2; k <= 1; k++) {
+    const d = new Date(Date.UTC(p.y, p.mo - 1, p.d + k));
+    const wd = d.getUTCDay();
+    if (!it.days.includes(it.prevDay ? (wd + 6) % 7 : wd)) continue;
+    const st = zonedToInstant(d.toISOString().slice(0, 10), it.start, f.tz).getTime() / 60000;
+    out.push([st, st + len]);
+  }
+  return out;
+}
+
+// 근무시간 계산 (공정별 점심은 가장 긴 것 1회만 차감)
+function calc(it) {
+  const span = dur(it.start, it.end);
+  const L = it.lunch || [];
+  const lunchMin = L.filter(x => !x[2]).reduce((s, x) => s + dur(x[0], x[1]), 0)
+                 + Math.max(0, ...L.filter(x => x[2]).map(x => dur(x[0], x[1])));
+  const restMin = (it.rest || []).reduce((s, x) => s + dur(x[0], x[1]), 0);
+  return { span, lunchMin, restMin, act: span - lunchMin - restMin };
+}
+const hoursLabel = it => { const c = calc(it); return c.act !== c.span ? `${fmtH(c.span)} (${fmtH(c.act)})` : fmtH(c.span); };
+const winTxt = arr => arr.map(x => `${x[0]}–${x[1]}${x[2] ? ' (' + x[2].join('·') + ')' : ''}`).join(', ');
+const breakTip = it =>
+  (it.lunch && it.lunch.length ? ` · ${t('lgLunch')} ${winTxt(it.lunch)}` : '') +
+  (it.rest  && it.rest.length  ? ` · ${t('lgRest')} ${winTxt(it.rest)}`   : '');
+
+function getRefInstant() {
+  if (selectedDate && selectedTime) return zonedToInstant(selectedDate, selectedTime, baseFactory().tz);
+  return new Date();
+}
+
+// ════════════════════════════════════════════════════════════════
+// 공통 화면
+// ════════════════════════════════════════════════════════════════
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.title = t('docTitle');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $('baseLocation').innerHTML = factories
+    .map(f => `<option value="${f.id}">${f.flag} ${fullName(f)} — ${t('loc_' + f.loc)}</option>`).join('');
+  $('baseLocation').value = selectedBase;
+  renderTable();
+}
+
+function applyTab() {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $('panelConv').classList.toggle('on', tab === 'conv');
+  $('panelTable').classList.toggle('on', tab === 'table');
+}
+
+function updateDSTBadges(ref) {
+  const us = isDSTAt(ref, 'America/Denver'), eu = isDSTAt(ref, 'Europe/Copenhagen');
+  $('dstBadgeUS').textContent = '🇺🇸 ' + (us ? t('dstSum') : t('dstStd'));
+  $('dstBadgeUS').className   = 'dst-badge ' + (us ? 'active' : 'inactive');
+  $('dstBadgeEU').textContent = '🇪🇺 ' + (eu ? t('dstSum') : t('dstStd'));
+  $('dstBadgeEU').className   = 'dst-badge ' + (eu ? 'active' : 'inactive');
+}
+
+function updateInfo() {
+  $('infoText').textContent = (selectedDate && selectedTime)
+    ? t('infoConv', { base: fullName(baseFactory()), date: selectedDate, time: selectedTime })
+    : t('infoNow');
+}
+
+// ════════════════════════════════════════════════════════════════
+// 공장 카드
+// ════════════════════════════════════════════════════════════════
+const badge = (cls, key) => `<span class="status-badge status-${cls}">${t(key)}</span>`;
+
+function renderCards(ref) {
+  const grid = $('factoriesGrid');
+  grid.innerHTML = '';
+  factories.forEach(f => {
+    const p  = getParts(ref, f.tz);
+    const os = spanStatus(p, f.office);
+    const officeBadge = !os ? badge('off', 'off')
+      : os.st === 'work' ? badge('work', 'work') : os.st === 'lunch' ? badge('lunch', 'lunch') : badge('rest', 'rest');
+
+    const act = f.shifts.map(s => ({ s, r: spanStatus(p, s) })).filter(x => x.r);
+    const best = act.some(x => x.r.st === 'work') ? 'work' : act.some(x => x.r.st === 'lunch') ? 'lunch' : act.length ? 'rest' : null;
+    const names = act.map(x => shiftLabel(x.s) + (x.r.note ? ` (${x.r.note})` : '')).join(', ');
+    const prodBadge = best === 'work'  ? badge('work', 'run')
+                    : best === 'lunch' ? badge('lunch', 'lunch')
+                    : best === 'rest'  ? badge('rest', 'rest') : badge('off', 'idle');
+
+    const card = document.createElement('div');
+    card.className = 'factory-card' + (f.id === selectedBase ? ' selected' : '') + (os || act.length ? ' working' : '');
+    card.title = t('clickSet');
+    card.innerHTML = `
+      <div class="factory-name">
+        <span class="factory-flag">${f.flag}</span>
+        <span class="factory-code">${f.name}</span>
+        ${f.sub ? `<span class="sub-tag">${f.sub}</span>` : ''}
+        <span class="factory-location">${t('loc_' + f.loc)}</span>
+        ${isDSTAt(ref, f.tz) ? '<span class="dst-card-tag">☀️ DST</span>' : ''}
+      </div>
+      <div class="time-display">${pad(p.h)}:${pad(p.mi)}</div>
+      <div class="date-display">
+        <span class="day-of-week">${wdName(p.wd)}</span>
+        <span class="date-text">${dateLabel(p)}</span>
+        <span class="tz-offset">${formatOffset(p.offsetMin)}</span>
+      </div>
+      <div class="status-rows">
+        <div class="status-row"><span class="status-label">${t('office')}</span>${officeBadge}</div>
+        ${f.shifts.length ? `<div class="status-row"><span class="status-label">${t('prod')}</span>${prodBadge}${names ? `<span class="shift-names">${names}</span>` : ''}</div>` : ''}
+      </div>`;
+    card.addEventListener('click', () => setBase(f.id));
+    grid.appendChild(card);
+  });
+}
+
+// ════════════════════════════════════════════════════════════════
+// 근무 시간표 차트
+//   · 화면 범위 = W0(자정) ~ W0+24h  (기준 지점 모드: 기준 지점의 하루 / 현지 모드: 각 법인의 하루)
+//   · 그 날짜에 실제 발생하는 근무만 범위에 맞춰 잘라서 그림 (휴무일·미운영 조는 그리지 않음)
+//   · 막대는 항상 그리고, 지금 근무자가 없는 법인은 블록 전체를 흐리게
+// ════════════════════════════════════════════════════════════════
+function trackHTML(f, it, kind, occs, W0, refAbs, tip) {
+  const clip = (a, b) => { const u = Math.max(a, W0), v = Math.min(b, W0 + 1440); return v > u ? [u - W0, v - W0] : null; };
+  const style = kind === 'office' ? `border-color:${f.color};background:${f.color}1f;` : `background:${f.color}cc;`;
+  let h = '';
+  occs.forEach(([a, b]) => {
+    const seg = clip(a, b); if (!seg) return;
+    const live = refAbs >= a && refAbs < b;
+    h += `<div class="g-bar ${kind}${live ? ' live' : ''}" style="left:${pct(seg[0])};width:${pct(seg[1] - seg[0])};${style}" title="${esc(tip)}"></div>`;
+
+    if (it.ext) {
+      const o = a + offIn(it, it.ext[0]), sg = clip(o, o + dur(it.ext[0], it.ext[1]));
+      if (sg) h += `<div class="g-bar ext" style="left:${pct(sg[0])};width:${pct(sg[1] - sg[0])};border-color:${f.color}" title="${esc(t('lgExt') + ' ' + it.ext.join('–'))}"></div>`;
+    }
+    [['lunch', 'g-lunch'], ['rest', 'g-rest']].forEach(([key, cls]) => (it[key] || []).forEach(x => {
+      const o = a + offIn(it, x[0]), sg = clip(o, o + dur(x[0], x[1]));
+      if (sg) h += `<div class="${cls}${x[2] ? ' part' : ''}" style="left:${pct(sg[0])};width:${pct(sg[1] - sg[0])}" title="${esc(tip)}"></div>`;
+    }));
+
+    h += `<div class="g-text" style="left:${pct(seg[0])};width:${pct(seg[1] - seg[0])}">${fmtMin(a - W0)}–${fmtMin(b - W0)}</div>`;
+  });
+  return h;
+}
+
+function renderSchedule(ref) {
+  const base = baseFactory(), bp = getParts(ref, base.tz), isBase = chartMode === 'base';
+  const refAbs = ref.getTime() / 60000;
+  const baseW0 = dayStartAbs(bp, base.tz);
+
+  document.querySelectorAll('#modeSeg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.mode === chartMode);
+    b.textContent = b.dataset.mode === 'base' ? t('modeBase', { base: fullName(base) }) : t('modeLocal');
+  });
+
+  let ticks = '';
+  for (let h = 0; h <= 24; h += 3) {
+    const tf = h === 0 ? '0' : h === 24 ? '-100%' : '-50%';
+    ticks += `<span class="g-tick" style="left:${pct(h * 60)};transform:translateX(${tf})">${pad(h)}:00</span>`;
+  }
+  if (isBase) ticks += `<span class="g-nowlabel" style="left:${pct(refAbs - baseW0)}">${pad(bp.h)}:${pad(bp.mi)}</span>`;
+  let html = `<div class="g-row"><div class="g-label"><div class="l1">${isBase ? t('scaleBase', { base: fullName(base) }) : t('scaleLocal')}</div></div><div class="g-scale">${ticks}</div></div>`;
+
+  factories.forEach(f => {
+    const p = getParts(ref, f.tz);
+    const W0 = isBase ? baseW0 : dayStartAbs(p, f.tz);
+    const delta = p.offsetMin - bp.offsetMin;
+    const nowPos = pct(refAbs - W0);
+    const conv = it => (isBase && f.id !== base.id)
+      ? ` / ${fullName(base)} ${fmtMin(toMin(it.start) - delta)}–${fmtMin(toMin(it.end) - delta)}` : '';
+
+    // 지금 근무 중인 사람이 있는가 (생산 or 사무실, 점심·휴게 포함) → 블록 밝기만 결정
+    const o = f.office, os = spanStatus(p, o);
+    const active = !!os || f.shifts.some(s => spanStatus(p, s));
+
+    // 막대는 항상 그림 (그 날짜에 실제로 운영되는 근무만 — occurrences 가 휴무일을 걸러냄)
+    const row = (l1, l2, tip, inner) =>
+      `<div class="g-row"><div class="g-label" title="${esc(tip)}"><div class="l1">${l1}</div><div class="l2">${l2}</div></div>` +
+      `<div class="g-track">${inner}<div class="g-now" style="left:${nowPos}"></div></div></div>`;
+
+    const oTip = `${fullName(f)} ${t('office')} · ${t('local')} ${o.start}–${o.end}${conv(o)}${breakTip(o)}`;
+    let rows = row(t('office'), `${daysText(o)} · ${hoursLabel(o)}`, oTip,
+                   trackHTML(f, o, 'office', occurrences(f, o, p), W0, refAbs, oTip));
+
+    f.shifts.forEach(s => {
+      const lbl = shiftLabel(s);
+      const tip = `${fullName(f)} ${lbl}${s.procs ? ' [' + s.procs.join(', ') + ']' : ''} · ${t('local')} ${s.start}–${s.end}${conv(s)}${breakTip(s)}${s.inactive ? ' · ' + t('inactive') : ''}`;
+      const l2 = `${daysText(s)} · ${hoursLabel(s)}${s.inactive ? ` · <span class="na">${t('inactive')}</span>` : ''}`;
+      rows += row(lbl, l2, tip, trackHTML(f, s, 'prod', occurrences(f, s, p), W0, refAbs, tip));
+    });
+
+    // 상태 태그
+    const officeDay = o.days.includes(p.wd);
+    const prodDay   = f.shifts.some(s => !s.inactive && effDays(s).includes(p.wd));
+    let tag;
+    if (!active) {
+      tag = (!officeDay && !prodDay)
+        ? `<span class="g-tag off">${t('closed', { wd: wdName(p.wd) })}</span>`
+        : `<span class="g-tag off">${t(f.shifts.length ? 'idle' : 'off')}</span>`;
+    } else if (!officeDay) {
+      tag = `<span class="g-tag prod">${t('prodOnly', { wd: wdName(p.wd) })}</span>`;
+    } else {
+      tag = `<span class="g-tag on">${t(f.shifts.length ? 'run' : 'work')}</span>`;
     }
 
-    function isUSDST(date) {
-        const y = date.getUTCFullYear();
-        return date >= getNthWeekday(y, 2, 2, 0) && date < getNthWeekday(y, 10, 1, 0);
-    }
+    const prodDays = [...new Set(f.shifts.filter(s => !s.inactive).flatMap(s => s.days))];
+    const daysMeta = f.shifts.length
+      ? `${t('prod')} ${daysLabel(prodDays)} · ${t('office')} ${daysLabel(o.days)}`
+      : `${t('office')} ${daysLabel(o.days)}`;
+    const diff = (isBase && f.id !== base.id)
+      ? ` · ${t('vs', { base: fullName(base) })} ${delta >= 0 ? '+' : '−'}${Math.abs(delta) / 60}h` : '';
+    const notes = [...new Set([o, ...f.shifts].flatMap(it => (it.remarks || []).map(rmkText)))];
 
-    function isEUDST(date) {
-        const y = date.getUTCFullYear();
-        return date >= getNthWeekday(y, 2, -1, 0) && date < getNthWeekday(y, 9, -1, 0);
-    }
+    html += `
+      <div class="g-block${active ? '' : ' dim'}">
+        <div class="g-head">
+          <span>${f.flag}</span><b>${fullName(f)}</b><span class="loc">${t('loc_' + f.loc)}</span>
+          <span class="meta">${daysMeta} · ${formatOffset(p.offsetMin)}${diff}</span>${tag}
+        </div>
+        ${rows}
+        ${notes.length ? `<div class="g-notes">${notes.join(' · ')}</div>` : ''}
+      </div>`;
+  });
 
-    function isDSTActive(factory, refDate) {
-        if (!factory.hasDST) return false;
-        if (factory.dstRegion === 'US') return isUSDST(refDate);
-        if (factory.dstRegion === 'EU') return isEUDST(refDate);
-        return false;
-    }
+  $('scheduleContent').innerHTML = html;
+}
 
-    // ────────────────────────────────────────────────
-    // DST 뱃지 업데이트
-    // ────────────────────────────────────────────────
-    function updateDSTBadges(refDate) {
-        const usActive = isUSDST(refDate);
-        const euActive = isEUDST(refDate);
-        const bUS = document.getElementById('dstBadgeUS');
-        const bEU = document.getElementById('dstBadgeEU');
-        bUS.textContent = usActive ? '🇺🇸 써머타임' : '🇺🇸 표준시';
-        bUS.className   = 'dst-badge ' + (usActive ? 'active' : 'inactive');
-        bEU.textContent = euActive ? '🇪🇺 써머타임' : '🇪🇺 표준시';
-        bEU.className   = 'dst-badge ' + (euActive ? 'active' : 'inactive');
-    }
+// ════════════════════════════════════════════════════════════════
+// 근무 기준표 (탭 2)
+// ════════════════════════════════════════════════════════════════
+function winCell(arr, total) {
+  if (!arr || !arr.length) return '<span class="t-sub">—</span>';
+  return arr.map(x => `<div class="win">${x[0]}–${x[1]}${x[2] ? `<span class="pr">${x[2].join('·')}</span>` : ''}</div>`).join('')
+       + `<div class="t-sub">Σ ${total}m</div>`;
+}
 
-    // ────────────────────────────────────────────────
-    // UTC Offset 표시 문자열
-    // ────────────────────────────────────────────────
-    function formatOffset(minutes) {
-        const sign = minutes >= 0 ? '+' : '-';
-        const abs  = Math.abs(minutes);
-        const h    = String(Math.floor(abs / 60)).padStart(2, '0');
-        const m    = String(abs % 60).padStart(2, '0');
-        return `UTC${sign}${h}:${m}`;
-    }
+function localYMD(sep) {
+  const d = new Date();
+  return [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join(sep);
+}
 
-    // ────────────────────────────────────────────────
-    // 초기화
-    // ────────────────────────────────────────────────
-    function init() {
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('selectedDate').value = today;
-        selectedDate = today;
+function renderTable() {
+  const now = new Date();
+  $('printHead').innerHTML = `
+    <div><div class="ph-brand">CS Wind Corporation</div><div class="ph-title">${t('tblTitle')}</div></div>
+    <div class="ph-date">${t('printedOn')} ${localYMD('-')}</div>`;
 
-        document.getElementById('baseLocation').addEventListener('change', e => { selectedBase = e.target.value; updateDisplay(); });
-        document.getElementById('selectedDate').addEventListener('change', e => { selectedDate = e.target.value; updateDisplay(); });
-        document.getElementById('selectedTime').addEventListener('change', e => { selectedTime = e.target.value; updateDisplay(); });
+  const ths = ['th_entity','th_cat','th_hours','th_days','th_crew','th_lunch','th_rest','th_daily','th_weekly','th_remark'];
+  let html = `<thead><tr>${ths.map(k => `<th>${t(k)}</th>`).join('')}</tr></thead>`;
 
-        updateDisplay();
-        setInterval(updateDisplay, 60000);
-    }
+  factories.forEach(f => {
+    const items = [f.office, ...f.shifts];
+    html += '<tbody class="ent-group">';
+    items.forEach((it, i) => {
+      const c  = calc(it);
+      const pw = it.perWeek || [it.days.length];
+      const hasBrk = c.act !== c.span;
+      const pair = m => `<span class="t-strong">${fmtH(c.span * m)}</span>${hasBrk ? ` <span class="t-act">(${fmtH(c.act * m)})</span>` : ''}`;
+      const weekly = pw.length > 1
+        ? pw.map(n => `<div class="mono"><span class="t-sub">${t('nDays', { n })}</span> ${pair(n)}</div>`).join('')
+        : `<span class="mono">${pair(pw[0])}</span>`;
+      const crew = it.crew ? t('crew', { x: it.crew }) : it.groups ? t('groups', { n: it.groups }) : '<span class="t-sub">—</span>';
+      const remarks = (it.procs ? `<div>${it.procs.map(x => `<span class="chip">${x}</span>`).join('')}</div>` : '')
+                    + `<div class="rmk">${(it.remarks || []).map(r => `<div>${rmkText(r)}</div>`).join('')}</div>`;
 
-    // ────────────────────────────────────────────────
-    // 근무 시간 판별
-    // ────────────────────────────────────────────────
-    function getWorkingStatus(timeStr, dayOfWeek, factory) {
-        if (!timeStr || !dayOfWeek) return 'off';
-        if (dayOfWeek === '토' || dayOfWeek === '일') return 'off';
-        const [h, m]    = timeStr.split(':').map(Number);
-        const [sh, sm]  = factory.workStart.split(':').map(Number);
-        const [eh, em]  = factory.workEnd.split(':').map(Number);
-        const t = h*60+m, s = sh*60+sm, e = eh*60+em;
-        return (t >= s && t < e) ? 'work' : 'off';
-    }
+      html += `<tr class="${it.inactive ? 'inactive' : ''}">`;
+      if (i === 0) {
+        html += `<td class="ent" rowspan="${items.length}" style="border-left-color:${f.color}">
+          <div class="nm">${f.flag} ${f.name}${f.sub ? ` <span class="sub-tag">${f.sub}</span>` : ''}</div>
+          <div class="lc">${t('loc_' + f.loc)}</div>
+          <div class="tz">${formatOffset(getParts(now, f.tz).offsetMin)}</div></td>`;
+      }
+      html += `
+        <td><span class="pill cat-${it.cat}">${t(it.cat)}</span>${it.crew ? `<span class="crew-sub">${t('crew', { x: it.crew })}</span>` : ''}${it.inactive ? `<span class="tag-inactive">${t('inactive')}</span>` : ''}</td>
+        <td><span class="mono t-strong">${it.start}–${it.end}</span>${it.ext ? `<div class="t-ext">+ ${it.ext.join('–')} ${t('lgExt')}</div>` : ''}</td>
+        <td>${daysText(it)}</td>
+        <td>${crew}</td>
+        <td>${winCell(it.lunch, c.lunchMin)}</td>
+        <td>${winCell(it.rest, c.restMin)}</td>
+        <td class="mono">${pair(1)}</td>
+        <td>${weekly}</td>
+        <td>${remarks}</td>
+      </tr>`;
+    });
+    html += '</tbody>';
+  });
 
-    // ────────────────────────────────────────────────
-    // 디스플레이 전체 업데이트
-    // ────────────────────────────────────────────────
-    function updateDisplay() {
-        const grid = document.getElementById('factoriesGrid');
-        grid.innerHTML = '';
+  $('wsTable').innerHTML = html;
+}
 
-        let refDate = new Date();
-        if (selectedDate) refDate = new Date(selectedDate + 'T12:00:00Z');
-        updateDSTBadges(refDate);
+// PDF / A4 인쇄 — 파일명: CSWind_Working Shift Schedule_YYYYMMDD
+function printTable() {
+  renderTable();
+  const old = document.title;
+  document.title = `CSWind_Working Shift Schedule_${localYMD('')}`;
+  const restore = () => { document.title = old; window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
+  window.print();
+}
 
-        const factoryTimes = [];
+// ════════════════════════════════════════════════════════════════
+// 갱신 / 초기화
+// ════════════════════════════════════════════════════════════════
+function updateDisplay() {
+  if (!dateTouched && !selectedTime) {
+    const td = todayIn(baseFactory().tz);
+    $('selectedDate').value = td; selectedDate = td;
+  }
+  const ref = getRefInstant();
+  updateDSTBadges(ref);
+  updateInfo();
+  renderCards(ref);
+   renderTimeline(ref);
+  renderSchedule(ref);
+}
 
-        factories.forEach(factory => {
-            const displayData = (selectedTime && selectedDate)
-                ? getConvertedTime(factory)
-                : getCurrentTime(factory);
+function setBase(id) {
+  selectedBase = id;
+  $('baseLocation').value = id;
+  updateDisplay();
+}
 
-            factoryTimes.push({ factory, ...displayData });
+function init() {
+  $('langSelect').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+  $('langSelect').value = lang;
+  $('langSelect').addEventListener('change', e => {
+    lang = e.target.value; store.set('cswind_lang', lang);
+    applyStatic(); updateDisplay();
+  });
 
-            const status    = getWorkingStatus(displayData.time, displayData.dayOfWeek, factory);
-            const isSelected = factory.name === selectedBase;
-            const dstActive  = isDSTActive(factory, refDate);
-            const offset     = formatOffset(displayData.offsetMin ?? 0);
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+    tab = b.dataset.tab; store.set('cswind_tab', tab); applyTab();
+  }));
+  $('printBtn').addEventListener('click', printTable);
 
-            const dstTagHTML = (factory.hasDST && dstActive)
-                ? `<span class="dst-card-tag">☀️ DST</span>`
-                : '';
+  applyStatic();
+  applyTab();
 
-            const card = document.createElement('div');
-            card.className = `factory-card${isSelected ? ' selected' : ''}${status === 'work' ? ' working' : ''}`;
-            card.innerHTML = `
-                <div class="factory-header">
-                    <div class="factory-info">
-                        <div class="factory-name">
-                            <span class="factory-flag">${factory.flag}</span>
-                            <span class="factory-code">${factory.name}</span>
-                        </div>
-                        <div class="factory-location">${factory.location}</div>
-                        <div class="factory-meta">
-                            <span class="status-badge status-${status}">${status === 'work' ? '● 근무 중' : '○ 근무 외'}</span>
-                            ${dstTagHTML}
-                        </div>
-                    </div>
-                </div>
-                <div class="factory-time">
-                    <div class="time-display">${displayData.time}</div>
-                    <div class="date-display">
-                        <span class="day-of-week">${displayData.dayOfWeek}</span>
-                        <span class="date-text">${displayData.date}</span>
-                        <span class="tz-offset">${offset}</span>
-                    </div>
-                </div>
-            `;
-            grid.appendChild(card);
-        });
+  $('baseLocation').addEventListener('change', e => setBase(e.target.value));
+  $('selectedDate').addEventListener('input', e => { selectedDate = e.target.value; dateTouched = true; updateDisplay(); });
+  $('selectedTime').addEventListener('input', e => { selectedTime = e.target.value; updateDisplay(); });
+  $('resetBtn').addEventListener('click', () => {
+    selectedTime = ''; $('selectedTime').value = ''; dateTouched = false; updateDisplay();
+  });
+  document.querySelectorAll('#modeSeg button').forEach(b =>
+    b.addEventListener('click', () => { chartMode = b.dataset.mode; updateDisplay(); }));
 
-        updateTimeline(factoryTimes);
-    }
+  (function tick() {
+    updateDisplay();
+    setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+  })();
+}
 
-    // ────────────────────────────────────────────────
-    // 현재 시각 (toLocaleString → DST 자동 반영)
-    // ────────────────────────────────────────────────
-    function getCurrentTime(factory) {
-        const now = new Date();
-        const timeStr   = now.toLocaleString('en-US', { timeZone: factory.timezone, hour:'2-digit', minute:'2-digit', hour12:false });
-        const dayOfWeek = now.toLocaleDateString('ko-KR', { weekday:'short', timeZone: factory.timezone });
-        const dateStr   = now.toLocaleDateString('ko-KR', { month:'short', day:'numeric', timeZone: factory.timezone });
-        const offsetMin = getTimezoneOffset(now, factory.timezone);
-        return { time: timeStr, dayOfWeek, date: dateStr, offsetMin };
-    }
-
-    // ────────────────────────────────────────────────
-    // Timezone Offset 계산 (DST 자동 포함)
-    // ────────────────────────────────────────────────
-    function getTimezoneOffset(date, timezone) {
-        const utcDate = new Date(date.toLocaleString('en-US', { timeZone:'UTC' }));
-        const tzDate  = new Date(date.toLocaleString('en-US', { timeZone: timezone }));
-        return Math.round((tzDate - utcDate) / 60000);
-    }
-
-    // ────────────────────────────────────────────────
-    // 시간 변환 (선택 날짜+시간 기준)
-    // ────────────────────────────────────────────────
-    function getConvertedTime(factory) {
-        const baseFactory = factories.find(f => f.name === selectedBase);
-        const [h, m]      = selectedTime.split(':').map(Number);
-        const testDate    = new Date(selectedDate + 'T12:00:00Z');
-
-        const baseOffset   = getTimezoneOffset(testDate, baseFactory.timezone);
-        const targetOffset = getTimezoneOffset(testDate, factory.timezone);
-
-        let targetMin = (h * 60 + m) - baseOffset + targetOffset;
-        let dayOffset = 0;
-        if (targetMin < 0)         { targetMin += 1440; dayOffset = -1; }
-        else if (targetMin >= 1440){ targetMin -= 1440; dayOffset =  1; }
-
-        const timeStr    = String(Math.floor(targetMin/60)).padStart(2,'0') + ':' + String(targetMin%60).padStart(2,'0');
-        const targetDate = new Date(testDate.getTime() + dayOffset * 86400000);
-        const dayOfWeek  = targetDate.toLocaleDateString('ko-KR', { weekday:'short', timeZone:'UTC' });
-        const dateStr    = targetDate.toLocaleDateString('ko-KR', { month:'short', day:'numeric', timeZone:'UTC' });
-
-        return { time: timeStr, dayOfWeek, date: dateStr, offsetMin: targetOffset };
-    }
-
-    // ────────────────────────────────────────────────
-    // 타임라인
-    // ────────────────────────────────────────────────
-    function updateTimeline(factoryTimes) {
-        const tc = document.getElementById('timelineContent');
-
-        const kr = factoryTimes.find(i => i.factory.id === 'cshq');
-        const [kH, kM] = kr.time.split(':').map(Number);
-        const kTot = kH * 60 + kM;
-        const krPos = 85;
-
-        const dayMap = { '월':1,'화':2,'수':3,'목':4,'금':5,'토':6,'일':0 };
-
-        const positions = factoryTimes.map(item => {
-            const [h, m] = item.time.split(':').map(Number);
-            const tot    = h*60+m;
-            const kDN    = dayMap[kr.dayOfWeek];
-            const fDN    = dayMap[item.dayOfWeek];
-            let dDay = 0;
-            if (fDN !== kDN) {
-                if ((fDN+1)%7 === kDN)       dDay = -1;
-                else if ((kDN+1)%7 === fDN)  dDay =  1;
-                else if (Math.abs(fDN-kDN)>3) dDay = fDN < kDN ? -1 : 1;
-            }
-            const diff   = tot - kTot + dDay*1440;
-            const pos    = krPos + (diff/60)*5;
-            return { ...item, pos, diff };
-        });
-
-        // ── 색상 헬퍼
-        const col = (id) => {
-            const f = factories.find(x => x.id === id);
-            return f ? f.color : '#63b3ed';
-        };
-
-        let html = '';
-
-        // 상단 — 국가 레이블 (CN/TW 제외)
-        html += `<div style="position:absolute;top:0;left:24px;right:24px;height:28px;">`;
-        positions.forEach(item => {
-            if (item.factory.id==='cstw'||item.factory.id==='cscn') return;
-            if (item.pos < -5 || item.pos > 107) return;
-            html += `
-                <div style="position:absolute;left:${item.pos}%;transform:translateX(-50%);">
-                    <div style="font-size:0.78rem;font-weight:700;padding:3px 10px;border-radius:6px;
-                                background:${col(item.factory.id)}22;color:${col(item.factory.id)};
-                                border:1px solid ${col(item.factory.id)}55;
-                                box-shadow:0 2px 8px ${col(item.factory.id)}22;
-                                white-space:nowrap;text-align:center;letter-spacing:0.04em;">
-                        ${item.factory.shortName}
-                    </div>
-                </div>`;
-        });
-        html += `</div>`;
-
-        // 상단 — 시간 표시
-        html += `<div style="position:absolute;top:34px;left:24px;right:24px;height:52px;">`;
-        positions.forEach(item => {
-            if (item.factory.id==='cstw'||item.factory.id==='cscn') return;
-            if (item.pos < -5 || item.pos > 107) return;
-            const [hh, mm] = item.time.split(':');
-            html += `
-                <div style="position:absolute;left:${item.pos}%;transform:translateX(-50%);text-align:center;">
-                    <div style="font-family:'Roboto Mono',monospace;font-size:0.82rem;font-weight:700;
-                                color:${col(item.factory.id)};white-space:nowrap;letter-spacing:-0.01em;">
-                        ${hh}:${mm}
-                    </div>
-                    <div style="font-size:0.62rem;color:var(--text-muted);margin-top:2px;">
-                        ${item.dayOfWeek}
-                    </div>
-                </div>`;
-        });
-        html += `</div>`;
-
-        // 타임라인 라인
-        html += `
-            <div style="position:relative;margin-top:18px;">
-                <div style="height:2px;background:linear-gradient(90deg,transparent,rgba(99,179,237,0.35) 10%,rgba(99,179,237,0.35) 90%,transparent);border-radius:2px;"></div>
-                <!-- KR 기준 수직선 -->
-                <div style="position:absolute;top:-10px;left:${krPos}%;transform:translateX(-50%);
-                            width:2px;height:22px;background:var(--accent-blue);border-radius:2px;
-                            box-shadow:0 0 8px var(--accent-blue);"></div>
-            </div>`;
-
-        // 눈금 시간
-        const kMinOffset = (kM/60)*5;
-        html += `<div style="position:relative;margin-top:0;"><div style="position:relative;height:48px;">`;
-        for (let off = -18; off <= 2; off++) {
-            const pos = krPos + off*5 - kMinOffset;
-            if (pos < 0 || pos > 100) continue;
-            let dH = kH + off;
-            while (dH < 0) dH += 24;
-            while (dH >= 24) dH -= 24;
-            const isMajor = dH % 6 === 0;
-            html += `
-                <div style="position:absolute;left:${pos}%;transform:translateX(-50%);opacity:${isMajor?0.5:0.2};">
-                    <div style="width:${isMajor?2:1}px;height:${isMajor?10:6}px;background:#94a3b8;margin:0 auto;"></div>
-                    <div style="font-size:0.58rem;color:#94a3b8;text-align:center;white-space:nowrap;margin-top:4px;
-                                font-family:'Roboto Mono',monospace;">
-                        ${String(dH).padStart(2,'0')}:00
-                    </div>
-                </div>`;
-        }
-        html += `</div></div>`;
-
-        // CN/TW 아래 표시
-        html += `<div style="position:relative;margin-top:6px;">`;
-        const cnData = positions.find(i => i.factory.id === 'cscn');
-        if (cnData && cnData.pos >= -5 && cnData.pos <= 107) {
-            const [hh, mm] = cnData.time.split(':');
-            html += `
-                <div style="position:absolute;left:${cnData.pos}%;transform:translateX(-50%);text-align:center;">
-                    <div style="font-family:'Roboto Mono',monospace;font-size:0.82rem;font-weight:700;
-                                color:${col('cscn')};white-space:nowrap;margin-bottom:3px;">${hh}:${mm}</div>
-                    <div style="font-size:0.62rem;color:var(--text-muted);margin-bottom:4px;">${cnData.dayOfWeek}</div>
-                    <div style="font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:6px;
-                                background:${col('cscn')}22;color:${col('cscn')};
-                                border:1px solid ${col('cscn')}55;
-                                white-space:nowrap;text-align:center;letter-spacing:0.04em;">CN/TW</div>
-                </div>`;
-        }
-        html += `</div>`;
-
-        tc.innerHTML = html;
-    }
-
-    init();
+init();
 </script>
 </body>
 </html>
