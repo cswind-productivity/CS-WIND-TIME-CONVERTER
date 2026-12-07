@@ -507,68 +507,723 @@ const BWI = ['BT','WT','IM'];
 const PT_OFFICE = { start:'08:00', end:'17:30', days:MF, lunch:[['12:00','13:00']] };
 // @@DATA_START — 근무 기준표 편집기 표시 (지우지 마세요)
 const factories = [
-  { id:'cshq', name:'CSHQ', loc:'kr', tz:'Asia/Seoul', flag:'🇰🇷', color:'#63b3ed',
-    office:{ start:'09:00', end:'18:00', days:MF, lunch:[['12:30','13:30']] },
-    shifts:[] },
-
-  { id:'csvn', name:'CSVN', loc:'vn', tz:'Asia/Ho_Chi_Minh', flag:'🇻🇳', color:'#f87171',
-    office:{ start:'07:30', end:'17:00', days:MF, lunch:[['11:30','12:30']], ext:['17:00','18:00'], remarks:['r_vnOffice'] },
-    shifts:[
-      { cat:'day',   groups:1, start:'07:30', end:'18:00', days:MF, lunch:[['11:30','12:30']], procs:BWI, remarks:[['r_dayOnly',['IM']]] },
-      { cat:'night', groups:1, start:'19:30', end:'06:00', days:MF, lunch:[['23:30','00:30']], procs:['BT','WT'] }
-    ] },
-
-  { id:'cscn', name:'CSCN', loc:'cn', tz:'Asia/Shanghai', flag:'🇨🇳', color:'#fbbf24',
-    office:{ start:'08:00', end:'17:00', days:MF, lunch:[['12:15','13:15']] },
-    shifts:[
-      { cat:'day',   groups:1, start:'08:00', end:'17:00', days:MS, lunch:[['11:30','12:30']], procs:BWI, remarks:[['r_dayOnly',['IM']]] },
-      { cat:'night', groups:1, start:'20:00', end:'07:00', days:MS,
-        lunch:[['23:30','00:00']], rest:[['00:00','02:00'],['06:30','07:00']], procs:['BT','WT'] }
-    ] },
-
-  { id:'cstr', name:'CSTR', loc:'tr', tz:'Europe/Istanbul', flag:'🇹🇷', color:'#fb923c',
-    office:{ start:'08:00', end:'17:30', days:MF, lunch:[['12:00','12:30']] },
-    shifts:[
-      { cat:'day',   crew:'A', start:'08:00', end:'16:00', days:MS, lunch:[['12:00','12:30']], rest:[['10:00','10:10'],['14:30','14:40']],
-        procs:BWI, remarks:['r_trBreak'] },
-      { cat:'swing', crew:'B', start:'16:00', end:'00:00', days:MS, lunch:[['20:00','20:30']], rest:[['18:00','18:10'],['22:00','22:10']],
-        procs:BWI, remarks:['r_trBreak'] },
-      { cat:'night', crew:'C', start:'00:00', end:'08:00', days:MS, prevDay:true, lunch:[['04:00','04:30']], rest:[['02:00','02:10'],['06:00','06:10']],
-        procs:BWI, remarks:['r_trBreak','r_trWeek'] }
-    ] },
-
-  { id:'cspt_on', name:'CSPT', sub:'Onshore', loc:'pt', tz:'Europe/Lisbon', flag:'🇵🇹', color:'#a78bfa',
-    office:{ ...PT_OFFICE },
-    shifts:[
-      { cat:'night', crew:'A', start:'00:00', end:'07:00', days:MF, lunch:[['04:00','04:30']], procs:BWI, inactive:true, remarks:['r_ptWeek','r_ptA'] },
-      { cat:'day',   crew:'B', start:'07:00', end:'15:30', days:MF, lunch:[['11:00','11:30']], procs:BWI },
-      { cat:'swing', crew:'C', start:'15:30', end:'00:00', days:MF, lunch:[['20:00','20:30']], procs:BWI }
-    ] },
-
-  { id:'cspt_off', name:'CSPT', sub:'Offshore', loc:'pt', tz:'Europe/Lisbon', flag:'🇵🇹', color:'#2dd4bf',
-    office:{ ...PT_OFFICE },
-    shifts:[
-      { cat:'night', crew:'A', start:'00:00', end:'08:00', days:MF, lunch:[['04:00','04:30']], remarks:['r_ptWeek'] },
-      { cat:'day',   crew:'B', start:'08:00', end:'16:00', days:MF, lunch:[['11:00','11:30']] },
-      { cat:'swing', crew:'C', start:'16:00', end:'00:00', days:MF, lunch:[['20:00','20:30']] }
-    ] },
-
-  { id:'csam', name:'CSAM', loc:'us', tz:'America/Denver', flag:'🇺🇸', color:'#818cf8',
-    office:{ start:'07:30', end:'16:00', days:MF, lunch:[['12:00','12:30']] },
-    shifts:[
-      { cat:'day',   crew:'A·B', start:'06:00', end:'18:00', days:ALL, perWeek:[4,3],
-        lunch:[['12:00','12:30',['BT','WT']],['12:30','13:00',['IM']]],
-        rest:[['09:15','09:30'],['15:00','15:15']],
-        procs:BWI, remarks:[['r_amRot','A·B'],['r_dayOnly',['IM']]] },
-      { cat:'night', crew:'C·D', start:'18:00', end:'06:00', days:ALL, perWeek:[4,3],
-        lunch:[['00:00','00:30']],
-        rest:[['21:15','21:30'],['03:15','03:30']],
-        procs:['BT','WT'], remarks:[['r_amRot','C·D']] }
-    ] },
-
-  { id:'cswo', name:'CSWO', loc:'dk', tz:'Europe/Copenhagen', flag:'🇩🇰', color:'#e879f9',
-    office:{ start:'07:30', end:'15:30', days:MF, lunch:[['11:30','12:00']], remarks:['r_notInTable'] },
-    shifts:[] }
+  {
+    "id": "cshq",
+    "name": "CSHQ",
+    "loc": "kr",
+    "tz": "Asia/Seoul",
+    "flag": "🇰🇷",
+    "color": "#63b3ed",
+    "office": {
+      "start": "09:00",
+      "end": "18:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lunch": [
+        [
+          "12:00",
+          "13:00"
+        ]
+      ],
+      "cat": "office"
+    },
+    "shifts": []
+  },
+  {
+    "id": "csvn",
+    "name": "CSVN",
+    "loc": "vn",
+    "tz": "Asia/Ho_Chi_Minh",
+    "flag": "🇻🇳",
+    "color": "#f87171",
+    "office": {
+      "start": "07:30",
+      "end": "17:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lunch": [
+        [
+          "11:30",
+          "12:30"
+        ]
+      ],
+      "ext": [
+        "17:00",
+        "18:00"
+      ],
+      "remarks": [
+        "r_vnOffice"
+      ],
+      "cat": "office"
+    },
+    "shifts": [
+      {
+        "cat": "day",
+        "groups": 1,
+        "start": "07:30",
+        "end": "18:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lunch": [
+          [
+            "11:30",
+            "12:30"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ],
+        "remarks": [
+          [
+            "r_dayOnly",
+            [
+              "IM"
+            ]
+          ]
+        ]
+      },
+      {
+        "cat": "night",
+        "groups": 1,
+        "start": "19:30",
+        "end": "06:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lunch": [
+          [
+            "23:30",
+            "00:30"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cscn",
+    "name": "CSCN",
+    "loc": "cn",
+    "tz": "Asia/Shanghai",
+    "flag": "🇨🇳",
+    "color": "#fbbf24",
+    "office": {
+      "start": "08:00",
+      "end": "17:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lunch": [
+        [
+          "12:15",
+          "13:15"
+        ]
+      ],
+      "cat": "office"
+    },
+    "shifts": [
+      {
+        "cat": "day",
+        "groups": 1,
+        "start": "08:00",
+        "end": "17:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lunch": [
+          [
+            "11:30",
+            "12:30"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ],
+        "remarks": [
+          [
+            "r_dayOnly",
+            [
+              "IM"
+            ]
+          ]
+        ]
+      },
+      {
+        "cat": "night",
+        "groups": 1,
+        "start": "20:00",
+        "end": "07:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lunch": [
+          [
+            "23:30",
+            "00:00"
+          ]
+        ],
+        "rest": [
+          [
+            "00:00",
+            "02:00"
+          ],
+          [
+            "06:30",
+            "07:00"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cstr",
+    "name": "CSTR",
+    "loc": "tr",
+    "tz": "Europe/Istanbul",
+    "flag": "🇹🇷",
+    "color": "#fb923c",
+    "office": {
+      "start": "08:00",
+      "end": "17:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lunch": [
+        [
+          "12:00",
+          "12:30"
+        ]
+      ],
+      "cat": "office"
+    },
+    "shifts": [
+      {
+        "cat": "day",
+        "crew": "A",
+        "start": "08:00",
+        "end": "16:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lunch": [
+          [
+            "12:00",
+            "12:30"
+          ]
+        ],
+        "rest": [
+          [
+            "10:00",
+            "10:10"
+          ],
+          [
+            "14:30",
+            "14:40"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ],
+        "remarks": [
+          "r_trBreak"
+        ]
+      },
+      {
+        "cat": "swing",
+        "crew": "B",
+        "start": "16:00",
+        "end": "00:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lunch": [
+          [
+            "20:00",
+            "20:30"
+          ]
+        ],
+        "rest": [
+          [
+            "18:00",
+            "18:10"
+          ],
+          [
+            "22:00",
+            "22:10"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ],
+        "remarks": [
+          "r_trBreak"
+        ]
+      },
+      {
+        "cat": "night",
+        "crew": "C",
+        "start": "00:00",
+        "end": "08:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "prevDay": true,
+        "lunch": [
+          [
+            "04:00",
+            "04:30"
+          ]
+        ],
+        "rest": [
+          [
+            "02:00",
+            "02:10"
+          ],
+          [
+            "06:00",
+            "06:10"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ],
+        "remarks": [
+          "r_trBreak",
+          "r_trWeek"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cspt_on",
+    "name": "CSPT",
+    "sub": "Onshore",
+    "loc": "pt",
+    "tz": "Europe/Lisbon",
+    "flag": "🇵🇹",
+    "color": "#a78bfa",
+    "office": {
+      "start": "08:00",
+      "end": "17:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lunch": [
+        [
+          "12:00",
+          "13:00"
+        ]
+      ],
+      "cat": "office"
+    },
+    "shifts": [
+      {
+        "cat": "night",
+        "crew": "A",
+        "start": "00:00",
+        "end": "07:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lunch": [
+          [
+            "04:00",
+            "04:30"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ],
+        "inactive": true,
+        "remarks": [
+          "r_ptWeek",
+          "r_ptA"
+        ]
+      },
+      {
+        "cat": "day",
+        "crew": "B",
+        "start": "07:00",
+        "end": "15:30",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lunch": [
+          [
+            "11:00",
+            "11:30"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ]
+      },
+      {
+        "cat": "swing",
+        "crew": "C",
+        "start": "15:30",
+        "end": "00:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lunch": [
+          [
+            "20:00",
+            "20:30"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cspt_off",
+    "name": "CSPT",
+    "sub": "Offshore",
+    "loc": "pt",
+    "tz": "Europe/Lisbon",
+    "flag": "🇵🇹",
+    "color": "#2dd4bf",
+    "office": {
+      "start": "08:00",
+      "end": "17:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lunch": [
+        [
+          "12:00",
+          "13:00"
+        ]
+      ],
+      "cat": "office"
+    },
+    "shifts": [
+      {
+        "cat": "night",
+        "crew": "A",
+        "start": "00:00",
+        "end": "08:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lunch": [
+          [
+            "04:00",
+            "04:30"
+          ]
+        ],
+        "remarks": [
+          "r_ptWeek"
+        ]
+      },
+      {
+        "cat": "day",
+        "crew": "B",
+        "start": "08:00",
+        "end": "16:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lunch": [
+          [
+            "11:00",
+            "11:30"
+          ]
+        ]
+      },
+      {
+        "cat": "swing",
+        "crew": "C",
+        "start": "16:00",
+        "end": "00:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "lunch": [
+          [
+            "20:00",
+            "20:30"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "csam",
+    "name": "CSAM",
+    "loc": "us",
+    "tz": "America/Denver",
+    "flag": "🇺🇸",
+    "color": "#818cf8",
+    "office": {
+      "start": "07:30",
+      "end": "16:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lunch": [
+        [
+          "12:00",
+          "12:30"
+        ]
+      ],
+      "cat": "office"
+    },
+    "shifts": [
+      {
+        "cat": "day",
+        "crew": "A·B",
+        "start": "06:00",
+        "end": "18:00",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "perWeek": [
+          4,
+          3
+        ],
+        "lunch": [
+          [
+            "12:00",
+            "12:30",
+            [
+              "BT",
+              "WT"
+            ]
+          ],
+          [
+            "12:30",
+            "13:00",
+            [
+              "IM"
+            ]
+          ]
+        ],
+        "rest": [
+          [
+            "09:15",
+            "09:30"
+          ],
+          [
+            "15:00",
+            "15:15"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT",
+          "IM"
+        ],
+        "remarks": [
+          [
+            "r_amRot",
+            "A·B"
+          ],
+          [
+            "r_dayOnly",
+            [
+              "IM"
+            ]
+          ]
+        ]
+      },
+      {
+        "cat": "night",
+        "crew": "C·D",
+        "start": "18:00",
+        "end": "06:00",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "perWeek": [
+          4,
+          3
+        ],
+        "lunch": [
+          [
+            "00:00",
+            "00:30"
+          ]
+        ],
+        "rest": [
+          [
+            "21:15",
+            "21:30"
+          ],
+          [
+            "03:15",
+            "03:30"
+          ]
+        ],
+        "procs": [
+          "BT",
+          "WT"
+        ],
+        "remarks": [
+          [
+            "r_amRot",
+            "C·D"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cswo",
+    "name": "CSWO",
+    "loc": "dk",
+    "tz": "Europe/Copenhagen",
+    "flag": "🇩🇰",
+    "color": "#e879f9",
+    "office": {
+      "start": "07:30",
+      "end": "15:30",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "lunch": [
+        [
+          "11:30",
+          "12:00"
+        ]
+      ],
+      "remarks": [
+        "r_notInTable"
+      ],
+      "cat": "office"
+    },
+    "shifts": []
+  }
 ];
 // @@DATA_END
 factories.forEach(f => { f.office.cat = 'office'; });
