@@ -221,6 +221,17 @@ textarea.ed-in{resize:vertical;line-height:1.5;}
   .ed-fl.s2,.ed-fl.s3,.ed-fl.s6,.ed-rks{grid-column:span 2;}
 }
 @media print{.ed-overlay,#editBtn,.ed-state{display:none !important;}}
+/* 관리자 로그인 · GitHub 게시 */
+.lg-overlay{z-index:2100;}
+.lg-modal{width:min(400px,100%);padding:1.4rem 1.5rem;background:#0f1b33 !important;display:flex;flex-direction:column;gap:0.75rem;}
+.lg-modal h3{font-size:0.95rem;}
+.lg-modal p{font-size:0.68rem;color:var(--text-muted);line-height:1.6;}
+.lg-msg{font-size:0.68rem;color:#fecaca;min-height:1em;}
+.lg-btns{display:flex;gap:0.5rem;align-items:center;margin-top:0.25rem;}
+.btn.pub{background:rgba(52,211,153,0.15);color:var(--accent-green);border-color:rgba(52,211,153,0.45);}
+.btn.pub:hover{background:rgba(52,211,153,0.25);}
+.btn.pub:disabled{opacity:0.5;cursor:wait;}
+@media print{.lg-overlay{display:none !important;}}
 /* 근무 기준표 */
 .table-card{padding:1.5rem;}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--card-border);border-radius:12px;}
@@ -431,13 +442,47 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
       <button type="button" class="btn ghost" id="edImport"></button>
       <input type="file" id="edFile" accept=".json,application/json" hidden>
       <button type="button" class="btn ghost" id="edHtml"></button>
+      <button type="button" class="btn ghost" id="edToken"></button>
+      <button type="button" class="btn ghost" id="edLogout"></button>
       <span class="ed-sp"></span>
       <button type="button" class="btn ghost" id="edCancel"></button>
       <button type="button" class="btn primary" id="edSave"></button>
+      <button type="button" class="btn pub" id="edPublish"></button>
     </div>
   </div>
 </div>
 
+<!-- 관리자 로그인 -->
+<div id="lgOverlay" class="ed-overlay lg-overlay" hidden>
+  <form class="lg-modal glass-card" id="lgForm" autocomplete="off">
+    <h3 id="lgTitle"></h3>
+    <p id="lgDesc"></p>
+    <label class="ed-fl"><span id="lgIdL"></span><input class="ed-in" id="lgId" autocomplete="username"></label>
+    <label class="ed-fl"><span id="lgPwL"></span><input class="ed-in" id="lgPw" type="password" autocomplete="current-password"></label>
+    <div class="lg-msg" id="lgMsg"></div>
+    <div class="lg-btns">
+      <span class="ed-sp"></span>
+      <button type="button" class="btn ghost" id="lgCancel"></button>
+      <button type="submit" class="btn primary" id="lgOk"></button>
+    </div>
+  </form>
+</div>
+
+<!-- GitHub 토큰 설정 -->
+<div id="tkOverlay" class="ed-overlay lg-overlay" hidden>
+  <form class="lg-modal glass-card" id="tkForm" autocomplete="off">
+    <h3 id="tkTitle"></h3>
+    <p id="tkDesc"></p>
+    <label class="ed-fl"><span>GitHub Token</span><input class="ed-in mono" id="tkVal" type="password" placeholder="github_pat_..."></label>
+    <div class="lg-msg" id="tkMsg"></div>
+    <div class="lg-btns">
+      <button type="button" class="btn ghost" id="tkDel"></button>
+      <span class="ed-sp"></span>
+      <button type="button" class="btn ghost" id="tkCancel"></button>
+      <button type="submit" class="btn primary" id="tkOk"></button>
+    </div>
+  </form>
+</div>
 <div class="signature">Made by PI Team</div>
 
 <script>
@@ -1586,7 +1631,7 @@ function edClose(force) {
 }
 
 // ── 이벤트 ──
-$('editBtn').addEventListener('click', edOpen);
+$('editBtn').addEventListener('click', () => adminGate(() => { edOpen(); lgStatic(); }));
 $('edClose').addEventListener('click', () => edClose());
 $('edCancel').addEventListener('click', () => edClose());
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('edOverlay').hidden) edClose(); });
@@ -1673,6 +1718,188 @@ $('edHtml').addEventListener('click', async () => {
 });
 
 $('langSelect').addEventListener('change', () => setTimeout(edStatus, 0));
+edStatus();
+// ════════════════════════════════════════════════════════════════
+// 관리자 로그인 + GitHub 직접 게시 (모든 사용자에게 반영)
+//   · 아이디/비밀번호는 화면 잠금용 (소스에서 보임)
+//   · 실제 보안은 GitHub 토큰 — 관리자 브라우저에만 저장, 파일에는 저장 안 됨
+// ════════════════════════════════════════════════════════════════
+const ADMIN = { id:'cswind', pw:'cswind' };
+const GH = { owner:'cswind-productivity', repo:'CS-WIND-TIME-CONVERTER', branch:'main', path:'index.html' };
+const GH_TOKEN_KEY = 'cswind_gh_token', ADMIN_KEY = 'cswind_admin';
+
+Object.assign(ED_TXT.ko, {
+  hint:'[저장 및 적용]은 이 브라우저에만, [🌐 전체 사용자에게 적용]은 GitHub에 저장되어 모든 사용자에게 반영됩니다.',
+  stLocalTip:'이 PC·브라우저에만 저장된 수정값입니다. 모든 사용자에게 반영하려면 수정 창에서 [🌐 전체 사용자에게 적용]을 누르세요.',
+  lgTitle:'관리자 로그인', lgDesc:'근무 기준표 수정은 관리자만 할 수 있습니다.', lgId:'아이디', lgPw:'비밀번호', lgOk:'로그인',
+  lgFail:'아이디 또는 비밀번호가 맞지 않습니다.',
+  logout:'로그아웃', token:'🔑 GitHub 토큰', publish:'🌐 전체 사용자에게 적용',
+  tkTitle:'GitHub 토큰 설정',
+  tkDesc:'GitHub 저장소에 직접 저장하려면 토큰이 필요합니다. 토큰은 이 PC·브라우저에만 저장되며 HTML 파일에는 들어가지 않습니다.',
+  tkOk:'저장', tkDel:'토큰 삭제', tkSaved:'GitHub 토큰을 저장했습니다.', tkEmpty:'토큰을 입력하세요.', tkDeleted:'이 브라우저에서 GitHub 토큰을 삭제했습니다.',
+  pubAsk:'GitHub의 index.html을 지금 수정한 내용으로 저장합니다. 1~3분 뒤 모든 사용자 화면에 반영됩니다. 진행할까요?',
+  pubIng:'GitHub에 저장하는 중입니다…',
+  pubDone:'GitHub에 저장했습니다 (커밋 {sha}). 보통 1~3분, 늦어도 10분 안에 모든 사용자에게 반영됩니다. 다른 직원은 새로고침(Ctrl+F5)하면 바뀐 내용이 보입니다.',
+  pub401:'토큰이 맞지 않거나 만료되었습니다. [🔑 GitHub 토큰]에서 다시 입력하세요.',
+  pub403:'토큰 권한이 부족합니다. 이 저장소의 Contents: Read and write 권한이 필요합니다.',
+  pub404:'저장소나 파일을 찾을 수 없습니다 ({path}). 토큰의 저장소 접근 범위를 확인하세요.',
+  pub409:'그 사이에 다른 사람이 파일을 수정했습니다. 한 번 더 눌러 주세요.',
+  pubNet:'GitHub에 연결하지 못했습니다. 인터넷 연결을 확인하세요.',
+  pubFail:'저장하지 못했습니다: {msg}'
+});
+Object.assign(ED_TXT.en, {
+  hint:'[Save & Apply] updates this browser only; [🌐 Publish to all users] saves to GitHub for everyone.',
+  stLocalTip:'Edits saved only in this PC/browser. To publish for everyone, click [🌐 Publish to all users] in the editor.',
+  lgTitle:'Admin Login', lgDesc:'Only administrators can edit the work schedule.', lgId:'ID', lgPw:'Password', lgOk:'Log in',
+  lgFail:'Incorrect ID or password.',
+  logout:'Log out', token:'🔑 GitHub token', publish:'🌐 Publish to all users',
+  tkTitle:'GitHub Token',
+  tkDesc:'A token is required to save directly to the GitHub repository. It is stored only in this PC/browser and never in the HTML file.',
+  tkOk:'Save', tkDel:'Delete token', tkSaved:'GitHub token saved.', tkEmpty:'Please enter a token.', tkDeleted:'GitHub token deleted from this browser.',
+  pubAsk:'Save the current edits to index.html on GitHub? Everyone will see them in 1–3 minutes.',
+  pubIng:'Saving to GitHub…',
+  pubDone:'Saved to GitHub (commit {sha}). Usually live for everyone within 1–3 minutes (up to 10). Others should refresh (Ctrl+F5).',
+  pub401:'The token is invalid or expired. Enter it again in [🔑 GitHub token].',
+  pub403:'Insufficient token permissions. Contents: Read and write on this repository is required.',
+  pub404:'Repository or file not found ({path}). Check the token\'s repository access.',
+  pub409:'Someone else changed the file in the meantime. Please click again.',
+  pubNet:'Could not connect to GitHub. Check your internet connection.',
+  pubFail:'Save failed: {msg}'
+});
+
+const isAdmin  = () => { try { return sessionStorage.getItem(ADMIN_KEY) === '1'; } catch (e) { return false; } };
+const getToken = () => store.get(GH_TOKEN_KEY) || '';
+let lgNext = null, tkNext = null;
+
+function lgStatic() {
+  $('lgTitle').textContent = et('lgTitle'); $('lgDesc').textContent = et('lgDesc');
+  $('lgIdL').textContent = et('lgId'); $('lgPwL').textContent = et('lgPw');
+  $('lgOk').textContent = et('lgOk'); $('lgCancel').textContent = et('cancel');
+  $('tkTitle').textContent = et('tkTitle'); $('tkDesc').textContent = et('tkDesc');
+  $('tkOk').textContent = et('tkOk'); $('tkDel').textContent = et('tkDel'); $('tkCancel').textContent = et('cancel');
+  $('edToken').textContent = et('token'); $('edLogout').textContent = et('logout'); $('edPublish').textContent = et('publish');
+  $('edHint').textContent = et('hint');
+}
+
+// ── 로그인 ──
+function adminGate(next) {
+  if (isAdmin()) return next();
+  lgNext = next; lgStatic();
+  $('lgId').value = ''; $('lgPw').value = ''; $('lgMsg').textContent = '';
+  $('lgOverlay').hidden = false; setTimeout(() => $('lgId').focus(), 30);
+}
+$('lgForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('lgId').value.trim() === ADMIN.id && $('lgPw').value === ADMIN.pw) {
+    try { sessionStorage.setItem(ADMIN_KEY, '1'); } catch (x) {}
+    $('lgOverlay').hidden = true;
+    const n = lgNext; lgNext = null; if (n) n();
+  } else {
+    $('lgMsg').textContent = et('lgFail'); $('lgPw').value = ''; $('lgPw').focus();
+  }
+});
+$('lgCancel').addEventListener('click', () => { $('lgOverlay').hidden = true; lgNext = null; });
+$('edLogout').addEventListener('click', () => {
+  edClose();
+  if ($('edOverlay').hidden) { try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {} }
+});
+
+// ── GitHub 토큰 ──
+function tkOpen(next) {
+  lgStatic(); tkNext = next || null;
+  $('tkVal').value = getToken(); $('tkMsg').textContent = '';
+  $('tkOverlay').hidden = false; setTimeout(() => $('tkVal').focus(), 30);
+}
+$('edToken').addEventListener('click', () => tkOpen());
+$('tkForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('tkVal').value.trim();
+  if (!v) { $('tkMsg').textContent = et('tkEmpty'); return; }
+  store.set(GH_TOKEN_KEY, v);
+  $('tkOverlay').hidden = true; edMsg([et('tkSaved')], true);
+  const n = tkNext; tkNext = null; if (n) n();
+});
+$('tkDel').addEventListener('click', () => {
+  try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+  $('tkOverlay').hidden = true; tkNext = null; edMsg([et('tkDeleted')], true);
+});
+$('tkCancel').addEventListener('click', () => { $('tkOverlay').hidden = true; tkNext = null; });
+
+// 로그인·토큰 창이 열려 있으면 Esc는 그 창만 닫음
+window.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('tkOverlay').hidden) { $('tkOverlay').hidden = true; tkNext = null; e.stopImmediatePropagation(); }
+  else if (!$('lgOverlay').hidden) { $('lgOverlay').hidden = true; lgNext = null; e.stopImmediatePropagation(); }
+}, true);
+
+// ── UTF-8 ↔ Base64 (한글·이모지 보존) ──
+function b64ToText(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function textToB64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+// ── GitHub에 직접 저장 ──
+async function ghPublish() {
+  edCollect();
+  const { errs, out } = edValidate(edData);
+  if (errs.length) return edMsg(errs);
+  const token = getToken();
+  if (!token) return tkOpen(ghPublish);
+  if (!confirm(et('pubAsk'))) return;
+
+  const btn = $('edPublish'); btn.disabled = true;
+  edHideMsgs(); edMsg([et('pubIng')], true);
+  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
+  const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  const fail = async r => {
+    const msg = ((await r.json().catch(() => ({}))).message) || r.status;
+    const k = { 401:'pub401', 403:'pub403', 404:'pub404', 409:'pub409', 422:'pub409' }[r.status];
+    edMsg([k ? et(k).replace('{path}', `${GH.owner}/${GH.repo}/${GH.path}`) : et('pubFail').replace('{msg}', msg)]);
+  };
+
+  try {
+    // 1) GitHub의 현재 index.html 읽기
+    const r1 = await fetch(`${url}?ref=${GH.branch}`, { headers, cache:'no-store' });
+    if (!r1.ok) return await fail(r1);
+    const cur = await r1.json();
+    const src = b64ToText(cur.content);
+
+    // 2) DATA_START ~ DATA_END 사이만 새 데이터로 교체
+    const S = '// @@DATA_' + 'START', E = '// @@DATA_' + 'END';
+    const a = src.indexOf(S), b = src.indexOf(E);
+    if (a < 0 || b < a) return edMsg([et('noMarker')]);
+    const cut = src.indexOf('\n', a) + 1;
+    const next = src.slice(0, cut) + 'const factories = ' + edJS(out) + ';\n' + src.slice(b);
+
+    // 3) 저장 (커밋)
+    const r2 = await fetch(url, {
+      method:'PUT',
+      headers:{ ...headers, 'Content-Type':'application/json' },
+      body: JSON.stringify({ message:`근무 기준표 수정 (${localYMD('-')})`, content:textToB64(next), sha:cur.sha, branch:GH.branch })
+    });
+    if (!r2.ok) return await fail(r2);
+    const res = await r2.json();
+
+    edCommit(out); edHideMsgs(); edRender();
+    edMsg([et('pubDone').replace('{sha}', ((res.commit && res.commit.sha) || '').slice(0, 7))], true);
+  } catch (e) {
+    edMsg([et('pubNet')]);
+  } finally {
+    btn.disabled = false;
+  }
+}
+$('edPublish').addEventListener('click', ghPublish);
+
+$('langSelect').addEventListener('change', () => setTimeout(lgStatic, 0));
+lgStatic();
 edStatus();
 
 init();
