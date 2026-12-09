@@ -133,7 +133,7 @@ body::after{width:500px;height:500px;background:radial-gradient(circle,rgba(129,
 .g-text{position:absolute;top:3px;bottom:3px;display:flex;align-items:center;justify-content:center;font-family:'Roboto Mono',monospace;font-size:0.6rem;font-weight:700;color:#fff;text-shadow:0 0 3px rgba(0,0,0,0.9);white-space:nowrap;overflow:hidden;pointer-events:none;z-index:3;}
 .g-now{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent-red);box-shadow:0 0 6px var(--accent-red);pointer-events:none;z-index:4;}
 .g-notes{font-size:0.62rem;color:var(--text-muted);margin:0.3rem 0 0 var(--label-w);line-height:1.5;}
-.g-foot{font-size:0.64rem;color:var(--text-muted);margin-top:0.9rem;line-height:1.6;}
+.g-foot{font-size:0.72rem;color:#cbd5e1;margin-top:1rem;padding:0.75rem 0.9rem;line-height:1.7;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.18);border-radius:10px;}
 
 /* 타임라인 */
 .tl-container{padding:1.25rem 1.5rem 0.75rem;margin-bottom:1.25rem;}
@@ -264,7 +264,7 @@ table.ws{width:100%;min-width:1180px;border-collapse:separate;border-spacing:0;f
 .ws tr.inactive td:not(.ent){color:var(--text-muted);}
 .ws tr.inactive td:not(.ent) .mono,.ws tr.inactive td:not(.ent) .win{text-decoration:line-through;}
 .tag-inactive{display:inline-block;font-size:0.58rem;font-weight:700;padding:0.1rem 0.45rem;border-radius:9999px;background:rgba(248,113,113,0.15);color:var(--accent-red);border:1px solid rgba(248,113,113,0.35);margin-left:0.3rem;}
-.tbl-note{font-size:0.66rem;color:var(--text-muted);margin-top:0.9rem;line-height:1.7;}
+.tbl-note{font-size:0.72rem;color:#cbd5e1;margin-top:1rem;padding:0.75rem 0.9rem;line-height:1.7;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.18);border-radius:10px;}
 .print-head{display:none;}
 
 .signature{position:fixed;bottom:22px;right:28px;font-family:'Dancing Script',cursive;font-size:1.1rem;color:rgba(148,163,184,0.5);z-index:1000;pointer-events:none;}
@@ -311,7 +311,7 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
   .cat-night{background:#e0e7ff;color:#3730a3;border-color:#a5b4fc;}
   .tag-inactive{background:#fee2e2;color:#b91c1c;border-color:#fca5a5;}
   .ws tr.inactive td:not(.ent){color:#94a3b8;}
-  .tbl-note{color:#334155;font-size:6.8pt;margin-top:3mm;}
+  .tbl-note{color:#334155;font-size:6.8pt;margin-top:3mm;padding:0;background:none;border:0;}
 }
 </style>
 </head>
@@ -507,733 +507,68 @@ const BWI = ['BT','WT','IM'];
 const PT_OFFICE = { start:'08:00', end:'17:30', days:MF, lunch:[['12:00','13:00']] };
 // @@DATA_START — 근무 기준표 편집기 표시 (지우지 마세요)
 const factories = [
-  {
-    "id": "cshq",
-    "name": "CSHQ",
-    "loc": "kr",
-    "tz": "Asia/Seoul",
-    "flag": "🇰🇷",
-    "color": "#63b3ed",
-    "office": {
-      "start": "09:00",
-      "end": "18:00",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lunch": [
-        [
-          "12:30",
-          "13:30"
-        ]
-      ],
-      "cat": "office"
-    },
-    "shifts": []
-  },
-  {
-    "id": "csvn",
-    "name": "CSVN",
-    "loc": "vn",
-    "tz": "Asia/Ho_Chi_Minh",
-    "flag": "🇻🇳",
-    "color": "#f87171",
-    "office": {
-      "start": "07:30",
-      "end": "17:00",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lunch": [
-        [
-          "11:30",
-          "12:30"
-        ]
-      ],
-      "ext": [
-        "17:00",
-        "18:00"
-      ],
-      "remarks": [
-        "r_vnOffice"
-      ],
-      "cat": "office"
-    },
-    "shifts": [
-      {
-        "cat": "day",
-        "groups": 1,
-        "start": "07:30",
-        "end": "18:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lunch": [
-          [
-            "11:30",
-            "12:30"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ],
-        "remarks": [
-          [
-            "r_dayOnly",
-            [
-              "IM"
-            ]
-          ]
-        ]
-      },
-      {
-        "cat": "night",
-        "groups": 1,
-        "start": "19:30",
-        "end": "06:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lunch": [
-          [
-            "23:30",
-            "00:30"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cscn",
-    "name": "CSCN",
-    "loc": "cn",
-    "tz": "Asia/Shanghai",
-    "flag": "🇨🇳",
-    "color": "#fbbf24",
-    "office": {
-      "start": "08:00",
-      "end": "17:00",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lunch": [
-        [
-          "12:15",
-          "13:15"
-        ]
-      ],
-      "cat": "office"
-    },
-    "shifts": [
-      {
-        "cat": "day",
-        "groups": 1,
-        "start": "08:00",
-        "end": "17:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "lunch": [
-          [
-            "11:30",
-            "12:30"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ],
-        "remarks": [
-          [
-            "r_dayOnly",
-            [
-              "IM"
-            ]
-          ]
-        ],
-        "rest": [
-          [
-            "10:00",
-            "10:15"
-          ],
-          [
-            "15:00",
-            "15:15"
-          ]
-        ]
-      },
-      {
-        "cat": "night",
-        "groups": 1,
-        "start": "20:00",
-        "end": "07:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "lunch": [
-          [
-            "23:30",
-            "00:00"
-          ]
-        ],
-        "rest": [
-          [
-            "00:00",
-            "02:00"
-          ],
-          [
-            "06:30",
-            "07:00"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cstr",
-    "name": "CSTR",
-    "loc": "tr",
-    "tz": "Europe/Istanbul",
-    "flag": "🇹🇷",
-    "color": "#fb923c",
-    "office": {
-      "start": "08:00",
-      "end": "17:30",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lunch": [
-        [
-          "12:00",
-          "12:30"
-        ]
-      ],
-      "cat": "office"
-    },
-    "shifts": [
-      {
-        "cat": "day",
-        "crew": "A",
-        "start": "08:00",
-        "end": "16:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "lunch": [
-          [
-            "12:00",
-            "12:30"
-          ]
-        ],
-        "rest": [
-          [
-            "10:00",
-            "10:10"
-          ],
-          [
-            "14:30",
-            "14:40"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ],
-        "remarks": [
-          "r_trBreak"
-        ]
-      },
-      {
-        "cat": "swing",
-        "crew": "B",
-        "start": "16:00",
-        "end": "00:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "lunch": [
-          [
-            "20:00",
-            "20:30"
-          ]
-        ],
-        "rest": [
-          [
-            "18:00",
-            "18:10"
-          ],
-          [
-            "22:00",
-            "22:10"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ],
-        "remarks": [
-          "r_trBreak"
-        ]
-      },
-      {
-        "cat": "night",
-        "crew": "C",
-        "start": "00:00",
-        "end": "08:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "prevDay": true,
-        "lunch": [
-          [
-            "04:00",
-            "04:30"
-          ]
-        ],
-        "rest": [
-          [
-            "02:00",
-            "02:10"
-          ],
-          [
-            "06:00",
-            "06:10"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ],
-        "remarks": [
-          "r_trBreak",
-          "r_trWeek"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cspt_on",
-    "name": "CSPT",
-    "sub": "Onshore",
-    "loc": "pt",
-    "tz": "Europe/Lisbon",
-    "flag": "🇵🇹",
-    "color": "#a78bfa",
-    "office": {
-      "start": "08:00",
-      "end": "17:30",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lunch": [
-        [
-          "12:00",
-          "13:00"
-        ]
-      ],
-      "cat": "office"
-    },
-    "shifts": [
-      {
-        "cat": "night",
-        "crew": "A",
-        "start": "00:00",
-        "end": "07:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lunch": [
-          [
-            "04:00",
-            "04:30"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ],
-        "inactive": true,
-        "remarks": [
-          "r_ptWeek",
-          "r_ptA"
-        ]
-      },
-      {
-        "cat": "day",
-        "crew": "B",
-        "start": "07:00",
-        "end": "15:30",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lunch": [
-          [
-            "11:00",
-            "11:30"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ]
-      },
-      {
-        "cat": "swing",
-        "crew": "C",
-        "start": "15:30",
-        "end": "00:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lunch": [
-          [
-            "20:00",
-            "20:30"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cspt_off",
-    "name": "CSPT",
-    "sub": "Offshore",
-    "loc": "pt",
-    "tz": "Europe/Lisbon",
-    "flag": "🇵🇹",
-    "color": "#2dd4bf",
-    "office": {
-      "start": "08:00",
-      "end": "17:30",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lunch": [
-        [
-          "12:00",
-          "13:00"
-        ]
-      ],
-      "cat": "office"
-    },
-    "shifts": [
-      {
-        "cat": "night",
-        "crew": "A",
-        "start": "00:00",
-        "end": "08:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lunch": [
-          [
-            "04:00",
-            "04:30"
-          ]
-        ],
-        "remarks": [
-          "r_ptWeek"
-        ]
-      },
-      {
-        "cat": "day",
-        "crew": "B",
-        "start": "08:00",
-        "end": "16:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lunch": [
-          [
-            "11:00",
-            "11:30"
-          ]
-        ]
-      },
-      {
-        "cat": "swing",
-        "crew": "C",
-        "start": "16:00",
-        "end": "00:00",
-        "days": [
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "lunch": [
-          [
-            "20:00",
-            "20:30"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": "csam",
-    "name": "CSAM",
-    "loc": "us",
-    "tz": "America/Denver",
-    "flag": "🇺🇸",
-    "color": "#818cf8",
-    "office": {
-      "start": "07:30",
-      "end": "16:00",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lunch": [
-        [
-          "12:00",
-          "12:30"
-        ]
-      ],
-      "cat": "office"
-    },
-    "shifts": [
-      {
-        "cat": "day",
-        "crew": "A·B",
-        "start": "06:00",
-        "end": "18:00",
-        "days": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "perWeek": [
-          4,
-          3
-        ],
-        "lunch": [
-          [
-            "12:00",
-            "12:30",
-            [
-              "BT",
-              "WT"
-            ]
-          ],
-          [
-            "12:30",
-            "13:00",
-            [
-              "IM"
-            ]
-          ]
-        ],
-        "rest": [
-          [
-            "09:15",
-            "09:30"
-          ],
-          [
-            "15:00",
-            "15:15"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT",
-          "IM"
-        ],
-        "remarks": [
-          [
-            "r_amRot",
-            "A·B"
-          ],
-          [
-            "r_dayOnly",
-            [
-              "IM"
-            ]
-          ]
-        ]
-      },
-      {
-        "cat": "night",
-        "crew": "C·D",
-        "start": "18:00",
-        "end": "06:00",
-        "days": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "perWeek": [
-          4,
-          3
-        ],
-        "lunch": [
-          [
-            "00:00",
-            "00:30"
-          ]
-        ],
-        "rest": [
-          [
-            "21:15",
-            "21:30"
-          ],
-          [
-            "03:15",
-            "03:30"
-          ]
-        ],
-        "procs": [
-          "BT",
-          "WT"
-        ],
-        "remarks": [
-          [
-            "r_amRot",
-            "C·D"
-          ]
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cswo",
-    "name": "CSWO",
-    "loc": "dk",
-    "tz": "Europe/Copenhagen",
-    "flag": "🇩🇰",
-    "color": "#e879f9",
-    "office": {
-      "start": "07:30",
-      "end": "15:30",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lunch": [
-        [
-          "11:30",
-          "12:00"
-        ]
-      ],
-      "remarks": [
-        "r_notInTable"
-      ],
-      "cat": "office"
-    },
-    "shifts": []
-  }
+  { id:'cshq', name:'CSHQ', loc:'kr', tz:'Asia/Seoul', flag:'🇰🇷', color:'#63b3ed',
+    office:{ start:'09:00', end:'18:00', days:MF, lunch:[['12:30','13:30']] },
+    shifts:[] },
+
+  { id:'csvn', name:'CSVN', loc:'vn', tz:'Asia/Ho_Chi_Minh', flag:'🇻🇳', color:'#f87171',
+    office:{ start:'07:30', end:'17:00', days:MF, lunch:[['11:30','12:30']], ext:['17:00','18:00'], remarks:['r_vnOffice'] },
+    shifts:[
+      { cat:'day',   groups:1, start:'07:30', end:'18:00', days:MF, lunch:[['11:30','12:30']], procs:BWI, remarks:[['r_dayOnly',['IM']]] },
+      { cat:'night', groups:1, start:'19:30', end:'06:00', days:MF, lunch:[['23:30','00:30']], procs:['BT','WT'] }
+    ] },
+
+  { id:'cscn', name:'CSCN', loc:'cn', tz:'Asia/Shanghai', flag:'🇨🇳', color:'#fbbf24',
+    office:{ start:'08:00', end:'17:00', days:MF, lunch:[['12:15','13:15']] },
+    shifts:[
+      { cat:'day',   groups:1, start:'08:00', end:'17:00', days:MS, lunch:[['11:30','12:30']], rest:[['10:00','10:15'],['15:00','15:15']], procs:BWI, remarks:[['r_dayOnly',['IM']]] },
+      { cat:'night', groups:1, start:'20:00', end:'07:00', days:MS,
+        lunch:[['23:30','00:00']], rest:[['00:00','02:00'],['06:30','07:00']], procs:['BT','WT'] }
+    ] },
+
+  { id:'cstr', name:'CSTR', loc:'tr', tz:'Europe/Istanbul', flag:'🇹🇷', color:'#fb923c',
+    office:{ start:'08:00', end:'17:30', days:MF, lunch:[['12:00','12:30']] },
+    shifts:[
+      { cat:'day',   crew:'A', start:'08:00', end:'16:00', days:MS, lunch:[['12:00','12:30']], rest:[['10:00','10:10'],['14:30','14:40']],
+        procs:BWI, remarks:['r_trBreak'] },
+      { cat:'swing', crew:'B', start:'16:00', end:'00:00', days:MS, lunch:[['20:00','20:30']], rest:[['18:00','18:10'],['22:00','22:10']],
+        procs:BWI, remarks:['r_trBreak'] },
+      { cat:'night', crew:'C', start:'00:00', end:'08:00', days:MS, prevDay:true, lunch:[['04:00','04:30']], rest:[['02:00','02:10'],['06:00','06:10']],
+        procs:BWI, remarks:['r_trBreak','r_trWeek'] }
+    ] },
+
+  { id:'cspt_on', name:'CSPT', sub:'Onshore', loc:'pt', tz:'Europe/Lisbon', flag:'🇵🇹', color:'#a78bfa',
+    office:{ ...PT_OFFICE },
+    shifts:[
+      { cat:'night', crew:'A', start:'00:00', end:'07:00', days:MF, lunch:[['04:00','04:30']], procs:BWI, inactive:true, remarks:['r_ptWeek','r_ptA'] },
+      { cat:'day',   crew:'B', start:'07:00', end:'15:30', days:MF, lunch:[['11:00','11:30']], procs:BWI },
+      { cat:'swing', crew:'C', start:'15:30', end:'00:00', days:MF, lunch:[['20:00','20:30']], procs:BWI }
+    ] },
+
+  { id:'cspt_off', name:'CSPT', sub:'Offshore', loc:'pt', tz:'Europe/Lisbon', flag:'🇵🇹', color:'#2dd4bf',
+    office:{ ...PT_OFFICE },
+    shifts:[
+      { cat:'night', crew:'A', start:'00:00', end:'08:00', days:MF, lunch:[['04:00','04:30']], remarks:['r_ptWeek'] },
+      { cat:'day',   crew:'B', start:'08:00', end:'16:00', days:MF, lunch:[['11:00','11:30']] },
+      { cat:'swing', crew:'C', start:'16:00', end:'00:00', days:MF, lunch:[['20:00','20:30']] }
+    ] },
+
+  { id:'csam', name:'CSAM', loc:'us', tz:'America/Denver', flag:'🇺🇸', color:'#818cf8',
+    office:{ start:'07:30', end:'16:00', days:MF, lunch:[['12:00','12:30']] },
+    shifts:[
+      { cat:'day',   crew:'A·B', start:'06:00', end:'18:00', days:ALL, perWeek:[4,3],
+        lunch:[['12:00','12:30',['BT','WT']],['12:30','13:00',['IM']]],
+        rest:[['09:15','09:30'],['15:00','15:15']],
+        procs:BWI, remarks:[['r_amRot','A·B'],['r_dayOnly',['IM']]] },
+      { cat:'night', crew:'C·D', start:'18:00', end:'06:00', days:ALL, perWeek:[4,3],
+        lunch:[['00:00','00:30']],
+        rest:[['21:15','21:30'],['03:15','03:30']],
+        procs:['BT','WT'], remarks:[['r_amRot','C·D']] }
+    ] },
+
+  { id:'cswo', name:'CSWO', loc:'dk', tz:'Europe/Copenhagen', flag:'🇩🇰', color:'#e879f9',
+    office:{ start:'07:30', end:'15:30', days:MF, lunch:[['11:30','12:00']], remarks:['r_notInTable'] },
+    shifts:[] }
 ];
 // @@DATA_END
 factories.forEach(f => { f.office.cat = 'office'; });
@@ -1365,14 +700,14 @@ const I18N = {
     closed:'현지 {wd}요일 · 휴무', prodOnly:'현지 {wd}요일 · 생산만 가동', vs:'{base} 대비', inactive:'현재 미운영',
     day:'주간조', swing:'오후조', night:'야간조', crew:'{x}조', groups:'{n}개 조', nDays:'{n}일',
     everyday:'매일', lunchAt:'{x} 점심', nextDay:'익일 새벽',
-    foot0:'※ 그 날짜에 실제로 운영되는 근무만 막대로 표시합니다 (휴무일·미운영 조는 표시하지 않음). 선택한 시점에 근무 중인 사람이 없는 법인은 흐리게 표시되며, 지금 근무 중인 조는 흰 테두리로 강조됩니다.',
+      foot0:'※ 각 법인의 정규 근무 기준(운영 요일·근무시간)으로 표시합니다. 공휴일, 설비 보전 Shutdown, 특근, 임시 휴무 같은 일시적인 일정 변경은 반영되지 않습니다. 선택한 시점에 정규 근무 중인 조가 없는 법인은 흐리게 표시하고, 지금 근무 중인 조는 흰 테두리로 강조합니다. 미운영 조(예: 포르투갈 Onshore A조)는 표시하지 않습니다.',
     foot1:'※ 자정을 넘기는 야간조는 시작한 날의 근무로 봅니다 (예: 금요일 야간조는 토요일 새벽까지 가동). 터키 C조(00–08)는 전날 근무(주 시작 월 08:00), 포르투갈 A조는 당일 근무(주 시작 월 00:00)로 계산합니다. 막대에 마우스를 올리면 점심·휴게시간과 기준 지점 시간을 볼 수 있습니다.',
-    foot2:'※ 괄호 안은 점심·휴게를 모두 뺀 실근무 시간입니다. 공휴일은 반영되어 있지 않습니다.',
+    foot2:'※ 괄호 안은 점심·휴게를 유급·무급 관계없이 모두 뺀, 공장에서 실제 작업하는 시간입니다.',
     clickSet:'클릭하면 기준 지점으로 설정됩니다', local:'현지',
     tblTitle:'법인별 근무 기준표', printBtn:'🖨 PDF / A4 인쇄', printedOn:'출력일',
     th_entity:'법인', th_cat:'구분', th_hours:'근무시간', th_days:'운영 요일', th_crew:'조 구성',
     th_lunch:'점심(식사)', th_rest:'휴게', th_daily:'1일 (실근무)', th_weekly:'주간 (실근무)', th_remark:'공정 · 비고',
-    tblNote1:'( ) : 실근무 시간 — 점심·휴게시간 제외 (Excluding break time). 주간 근무시간은 1인 기준이며, 입력된 시각으로 자동 계산됩니다.',
+      tblNote1:'( ) : 실근무 시간 — 점심·휴게시간을 유급·무급 관계없이 모두 뺀 실제 작업 시간 (Excluding break time). 주간 근무시간은 1인 기준이며, 입력된 시각으로 자동 계산됩니다.',
     tblNote2:'야간조 근무일 기준은 시간표 각주와 같습니다. 공정은 BT·WT·IM만 표기하며, Onshore/Offshore는 원어로 표기합니다.',
     r_notInTable:'상세 근무표 미기재 — 기존 설정값',
     r_vnOffice:'계약 근무 07:30–18:00 (주 52.5h / 실 47.5h). 17:00–18:00(일 1h, 주 5h)은 연장수당 없이 포함된 시간이며, 대부분 17:00 퇴근 · MH는 07:30–17:00 기준 산정',
@@ -1399,14 +734,14 @@ const I18N = {
     closed:'Local {wd} · Closed', prodOnly:'Local {wd} · Production only', vs:'vs {base}', inactive:'Not operating',
     day:'Day shift', swing:'Evening shift', night:'Night shift', crew:'Crew {x}', groups:'{n} crew', nDays:'{n} days',
     everyday:'Daily', lunchAt:'{x} lunch', nextDay:'early next day',
-    foot0:'※ Bars show only shifts that actually run on that date (no bars for days off or non-operating crews). Sites with nobody working at the selected moment are dimmed; crews working now are outlined in white.',
+      foot0:'※ Bars show each site\'s regular schedule (operating days and hours). Temporary changes such as public holidays, maintenance shutdowns, extra work days or temporary closures are not reflected. Sites with no regular crew working at the selected moment are dimmed; crews working now are outlined in white. Non-operating crews (e.g. Portugal Onshore Crew A) are not shown.',
     foot1:'※ Night shifts crossing midnight belong to the day they start (e.g. the Friday night shift runs until Saturday morning). Türkiye Crew C (00–08) counts for the previous day (week starts Mon 08:00); Portugal Crew A counts for the same day (week starts Mon 00:00). Hover over a bar to see lunch/break times and base-location time.',
-    foot2:'※ Hours in brackets are actual working hours excluding lunch and breaks. Public holidays are not reflected.',
+      foot2:'※ Hours in brackets are actual working hours on the shop floor, excluding all lunch and breaks (paid or unpaid).',
     clickSet:'Click to set as base location', local:'Local',
     tblTitle:'Working Shift Schedule by Entity', printBtn:'🖨 PDF / A4 Print', printedOn:'Printed',
     th_entity:'Entity', th_cat:'Category', th_hours:'Hours', th_days:'Days', th_crew:'Crews',
     th_lunch:'Lunch / Meal', th_rest:'Breaks', th_daily:'Per day (actual)', th_weekly:'Per week (actual)', th_remark:'Processes · Remarks',
-    tblNote1:'( ) : Actual working time — excluding break time (lunch and breaks). Weekly hours are per person and calculated automatically from the times entered.',
+      tblNote1:'( ) : Actual working time on the shop floor — excluding all lunch and breaks, paid or unpaid (Excluding break time). Weekly hours are per person and calculated automatically from the times entered.',
     tblNote2:'Night shift day assignment follows the same rule as the chart. Only BT·WT·IM processes are shown; Onshore/Offshore are kept as is.',
     r_notInTable:'Not in the detailed schedule — default values',
     r_vnOffice:'Contracted hours 07:30–18:00 (52.5h / 47.5h actual per week). 17:00–18:00 (1h/day, 5h/week) is included without overtime pay; most staff leave at 17:00 and MH is planned on 07:30–17:00.',
@@ -1433,14 +768,14 @@ const I18N = {
     closed:'Yerel {wd} · Kapalı', prodOnly:'Yerel {wd} · Sadece üretim', vs:'{base} ile fark', inactive:'Faaliyette değil',
     day:'Gündüz vardiyası', swing:'Akşam vardiyası', night:'Gece vardiyası', crew:'{x} Ekibi', groups:'{n} ekip', nDays:'{n} gün',
     everyday:'Her gün', lunchAt:'{x} öğle arası', nextDay:'ertesi gün sabaha karşı',
-    foot0:'※ Çubuklar yalnızca o tarihte gerçekten yapılan vardiyaları gösterir (izin günleri ve faaliyette olmayan ekipler gösterilmez). Seçilen anda kimsenin çalışmadığı lokasyonlar soluk gösterilir; şu an çalışan ekipler beyaz çerçeveyle vurgulanır.',
+      foot0:'※ Çubuklar her lokasyonun normal çalışma düzenini (çalışma günleri ve saatleri) gösterir. Resmî tatiller, bakım duruşları (shutdown), ek mesai günleri veya geçici kapanışlar gibi geçici değişiklikler yansıtılmaz. Seçilen anda normal vardiyada çalışan ekibi olmayan lokasyonlar soluk gösterilir; şu an çalışan ekipler beyaz çerçeveyle vurgulanır. Faaliyette olmayan ekipler (ör. Portekiz Onshore A ekibi) gösterilmez.',
     foot1:'※ Gece yarısını geçen vardiyalar başladıkları güne sayılır (ör. Cuma gece vardiyası Cumartesi sabahına kadar sürer). Türkiye C ekibi (00–08) önceki güne sayılır (hafta Pazartesi 08:00\'de başlar); Portekiz A ekibi aynı güne sayılır (hafta Pazartesi 00:00\'da başlar). Yemek/mola saatlerini ve referans lokasyon saatini görmek için çubuğun üzerine gelin.',
-    foot2:'※ Parantez içindeki süreler yemek ve molalar hariç fiili çalışma süresidir. Resmî tatiller dikkate alınmamıştır.',
+      foot2:'※ Parantez içindeki süreler, ücretli veya ücretsiz tüm yemek ve molalar hariç, fabrikada fiilen çalışılan süredir.',
     clickSet:'Referans lokasyon yapmak için tıklayın', local:'Yerel',
     tblTitle:'Lokasyon Bazında Vardiya Çizelgesi', printBtn:'🖨 PDF / A4 Yazdır', printedOn:'Yazdırma tarihi',
     th_entity:'Lokasyon', th_cat:'Kategori', th_hours:'Çalışma saati', th_days:'Çalışma günleri', th_crew:'Ekip',
     th_lunch:'Öğle / Yemek', th_rest:'Mola', th_daily:'Günlük (fiili)', th_weekly:'Haftalık (fiili)', th_remark:'Proses · Notlar',
-    tblNote1:'( ) : Fiili çalışma süresi — molalar hariç (Excluding break time). Haftalık süreler kişi başınadır ve girilen saatlerden otomatik hesaplanır.',
+      tblNote1:'( ) : Fiili çalışma süresi — ücretli/ücretsiz tüm yemek ve molalar hariç (Excluding break time). Haftalık süreler kişi başınadır ve girilen saatlerden otomatik hesaplanır.',
     tblNote2:'Gece vardiyalarının gün ataması çizelgedeki kuralla aynıdır. Sadece BT·WT·IM prosesleri gösterilir; Onshore/Offshore orijinal haliyle yazılmıştır.',
     r_notInTable:'Detaylı çizelgede yok — varsayılan değerler',
     r_vnOffice:'Sözleşmeli çalışma 07:30–18:00 (haftalık 52.5h / fiili 47.5h). 17:00–18:00 (günde 1 sa, haftada 5 sa) fazla mesai ücreti olmadan dahildir; çoğu çalışan 17:00\'de çıkar, MH 07:30–17:00 esas alınarak hesaplanır.',
@@ -1467,14 +802,14 @@ const I18N = {
     closed:'当地{wd} · 休息日', prodOnly:'当地{wd} · 仅生产', vs:'相对{base}', inactive:'未运行',
     day:'白班', swing:'中班', night:'夜班', crew:'{x}组', groups:'{n}个组', nDays:'{n}天',
     everyday:'每天', lunchAt:'{x}午餐', nextDay:'次日凌晨',
-    foot0:'※ 条形仅显示该日期实际运行的班次（休息日及未运行的班组不显示）。所选时刻无人在岗的法人会变暗显示，当前在岗的班组以白框突出显示。',
+      foot0:'※ 按各法人的正常工作制度（运行日及工作时间）显示。法定节假日、设备维护停机（Shutdown）、加班日、临时停工等临时变更不予反映。所选时刻没有正常班组在岗的法人会变暗显示，当前在岗的班组以白框突出显示。未运行的班组（如葡萄牙Onshore A组）不显示。',
     foot1:'※ 跨午夜的夜班按开始当天计算（例：周五夜班持续到周六早上）。土耳其C组（00–08）计入前一天（每周周一08:00开始）；葡萄牙A组计入当天（每周周一00:00开始）。将鼠标悬停在条形上可查看用餐/休息时间和基准地点时间。',
-    foot2:'※ 括号内为扣除用餐及休息时间后的实际工作时间。未反映法定节假日。',
+      foot2:'※ 括号内为扣除全部用餐及休息时间（无论带薪或无薪）后，在工厂实际作业的时间。',
     clickSet:'点击设为基准地点', local:'当地',
     tblTitle:'各法人班次时间表', printBtn:'🖨 PDF / A4 打印', printedOn:'打印日期',
     th_entity:'法人', th_cat:'类别', th_hours:'工作时间', th_days:'工作日', th_crew:'班组',
     th_lunch:'午餐/用餐', th_rest:'休息', th_daily:'每日（实际）', th_weekly:'每周（实际）', th_remark:'工序 · 备注',
-    tblNote1:'( )：实际工作时间——不含用餐及休息时间（Excluding break time）。每周工时按每人计算，由输入的时间自动算出。',
+      tblNote1:'( )：实际工作时间——扣除全部用餐及休息时间，无论带薪或无薪（Excluding break time）。每周工时按每人计算，由输入的时间自动算出。',
     tblNote2:'夜班归属日规则与班次总览相同。工序仅标注BT·WT·IM；Onshore/Offshore保留原文。',
     r_notInTable:'详细表中未列出——默认值',
     r_vnOffice:'合同工作时间 07:30–18:00（每周52.5h / 实际47.5h）。17:00–18:00（每天1h，每周5h）已包含在内，不另付加班费；大部分员工17:00下班，MH按07:30–17:00计算。',
@@ -1501,14 +836,14 @@ const I18N = {
     closed:'{wd} địa phương · Nghỉ', prodOnly:'{wd} địa phương · Chỉ sản xuất', vs:'so với {base}', inactive:'Không vận hành',
     day:'Ca ngày', swing:'Ca chiều', night:'Ca đêm', crew:'Tổ {x}', groups:'{n} tổ', nDays:'{n} ngày',
     everyday:'Hằng ngày', lunchAt:'{x} ăn trưa', nextDay:'rạng sáng hôm sau',
-    foot0:'※ Thanh chỉ hiển thị các ca thực sự vận hành vào ngày đó (không hiển thị ngày nghỉ và tổ không vận hành). Pháp nhân không có ai làm việc tại thời điểm đã chọn sẽ được làm mờ; tổ đang làm việc được viền trắng.',
+    foot0:'※ Hiển thị theo chế độ làm việc tiêu chuẩn của từng pháp nhân (ngày vận hành và giờ làm việc). Các thay đổi tạm thời như ngày lễ, dừng máy bảo trì (Shutdown), ngày làm thêm hoặc nghỉ tạm thời không được phản ánh. Pháp nhân không có tổ nào làm việc theo ca tiêu chuẩn tại thời điểm đã chọn sẽ được làm mờ; tổ đang làm việc được viền trắng. Tổ không vận hành (ví dụ: Tổ A Onshore Bồ Đào Nha) không được hiển thị.',
     foot1:'※ Ca đêm qua nửa đêm được tính theo ngày bắt đầu (ví dụ: ca đêm thứ Sáu kéo dài đến sáng thứ Bảy). Tổ C Thổ Nhĩ Kỳ (00–08) tính cho ngày hôm trước (tuần bắt đầu 08:00 thứ Hai); Tổ A Bồ Đào Nha tính cho cùng ngày (tuần bắt đầu 00:00 thứ Hai). Di chuột lên thanh để xem giờ ăn/nghỉ và giờ tại địa điểm gốc.',
-    foot2:'※ Số giờ trong ngoặc là giờ làm việc thực tế đã trừ giờ ăn và nghỉ. Chưa tính ngày lễ.',
+    foot2:'※ Số giờ trong ngoặc là thời gian thực tế làm việc tại xưởng, đã trừ toàn bộ giờ ăn và nghỉ (dù có lương hay không lương).',
     clickSet:'Nhấp để đặt làm địa điểm gốc', local:'Địa phương',
     tblTitle:'Bảng ca làm việc theo pháp nhân', printBtn:'🖨 In PDF / A4', printedOn:'Ngày in',
     th_entity:'Pháp nhân', th_cat:'Phân loại', th_hours:'Giờ làm', th_days:'Ngày làm', th_crew:'Tổ',
     th_lunch:'Ăn trưa / Ăn ca', th_rest:'Nghỉ giải lao', th_daily:'Mỗi ngày (thực tế)', th_weekly:'Mỗi tuần (thực tế)', th_remark:'Công đoạn · Ghi chú',
-    tblNote1:'( ) : Giờ làm thực tế — không gồm giờ ăn và nghỉ (Excluding break time). Giờ mỗi tuần tính cho một người, tự động tính từ giờ đã nhập.',
+    tblNote1:'( ) : Giờ làm thực tế — đã trừ toàn bộ giờ ăn và nghỉ, dù có lương hay không lương (Excluding break time). Giờ mỗi tuần tính cho một người, tự động tính từ giờ đã nhập.',
     tblNote2:'Quy tắc tính ngày cho ca đêm giống như biểu đồ. Chỉ hiển thị công đoạn BT·WT·IM; Onshore/Offshore giữ nguyên.',
     r_notInTable:'Không có trong bảng chi tiết — giá trị mặc định',
     r_vnOffice:'Giờ làm theo hợp đồng 07:30–18:00 (52.5h / thực tế 47.5h mỗi tuần). 17:00–18:00 (1h/ngày, 5h/tuần) đã bao gồm, không tính tiền làm thêm; phần lớn nhân viên về lúc 17:00 và MH được tính theo 07:30–17:00.',
@@ -1535,14 +870,14 @@ const I18N = {
     closed:'{wd} local · Encerrado', prodOnly:'{wd} local · Só produção', vs:'vs {base}', inactive:'Sem operação',
     day:'Turno de dia', swing:'Turno da tarde', night:'Turno da noite', crew:'Equipa {x}', groups:'{n} equipa(s)', nDays:'{n} dias',
     everyday:'Todos os dias', lunchAt:'{x} almoço', nextDay:'madrugada seguinte',
-    foot0:'※ As barras mostram apenas os turnos que funcionam efetivamente nessa data (sem barras para dias de folga ou equipas sem operação). As fábricas sem ninguém em serviço no momento selecionado ficam esbatidas; as equipas em serviço agora têm contorno branco.',
+      foot0:'※ Mostra o horário normal de cada fábrica (dias de operação e horário de trabalho). Alterações temporárias como feriados, paragens para manutenção (shutdown), dias de trabalho extra ou encerramentos temporários não são refletidas. As fábricas sem nenhuma equipa em horário normal no momento selecionado ficam esbatidas; as equipas em serviço agora têm contorno branco. As equipas sem operação (ex.: Equipa A Onshore de Portugal) não são mostradas.',
     foot1:'※ Os turnos noturnos que passam a meia-noite contam para o dia em que começam (ex.: o turno de sexta à noite vai até sábado de manhã). A Equipa C da Turquia (00–08) conta para o dia anterior (semana começa segunda 08:00); a Equipa A de Portugal conta para o próprio dia (semana começa segunda 00:00). Passe o rato sobre uma barra para ver almoço/pausas e a hora do local de referência.',
-    foot2:'※ As horas entre parênteses são horas efetivas, sem almoço nem pausas. Os feriados não estão incluídos.',
+      foot2:'※ As horas entre parênteses são o tempo efetivo de trabalho na fábrica, sem almoço nem pausas (pagas ou não pagas).',
     clickSet:'Clique para definir como local de referência', local:'Local',
     tblTitle:'Horário de Turnos por Entidade', printBtn:'🖨 PDF / Imprimir A4', printedOn:'Impresso em',
     th_entity:'Entidade', th_cat:'Categoria', th_hours:'Horário', th_days:'Dias', th_crew:'Equipas',
     th_lunch:'Almoço / Refeição', th_rest:'Pausas', th_daily:'Por dia (efetivo)', th_weekly:'Por semana (efetivo)', th_remark:'Processos · Observações',
-    tblNote1:'( ) : Tempo de trabalho efetivo — sem almoço nem pausas (Excluding break time). As horas semanais são por pessoa e calculadas automaticamente a partir dos horários introduzidos.',
+      tblNote1:'( ) : Tempo de trabalho efetivo — sem almoço nem pausas, pagas ou não pagas (Excluding break time). As horas semanais são por pessoa e calculadas automaticamente a partir dos horários introduzidos.',
     tblNote2:'A atribuição do dia dos turnos noturnos segue a mesma regra do gráfico. Só são indicados os processos BT·WT·IM; Onshore/Offshore mantêm-se no original.',
     r_notInTable:'Não consta na tabela detalhada — valores predefinidos',
     r_vnOffice:'Horário contratual 07:30–18:00 (52.5h / 47.5h efetivas por semana). 17:00–18:00 (1h/dia, 5h/semana) está incluído sem pagamento de horas extra; a maioria sai às 17:00 e as MH são calculadas com base em 07:30–17:00.',
